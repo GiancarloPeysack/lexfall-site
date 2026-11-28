@@ -108,7 +108,7 @@ const cta = (line) => `
     <div class="cta" id="get">
       <p>${line}</p>
       ${badges('web_word')}
-      <small>Lexfall teaches words like these in short daily lessons on a path built for your field or exam, then smart reviews make them stick. Free to download. After a free trial, a subscription unlocks every field. On iPhone (iOS 15.1 or later) and Android.</small>
+      <small>Lexfall teaches words like these in short daily lessons on a path built for your field or exam, then smart reviews make them stick. Free to download. After a free trial, a subscription unlocks every field. On iPhone (iOS 16.4 or later) and Android.</small>
       <div class="qr"><img src="/brand/qr-appstore.svg" alt="QR code that opens Lexfall on the App Store" width="104" height="104" loading="lazy"><div><b>On a computer?</b><span>Scan with your iPhone camera.</span></div></div>
     </div>
 `;

@@ -2,7 +2,7 @@
 
 > Lexfall is a daily lesson path for advanced English (B2 to C2). Short lessons teach the words that matter for your work, your exam or everyday life, then smart reviews make them stick. On iPhone and Android. For when good English isn't enough.
 
-Lexfall teaches advanced English (B2 to C2) through short daily lessons on a path built for you. Pick your level and your field (healthcare, law, business or general English) or the exam you are preparing for (IELTS, OET, TOEFL, TOLES, PLAB, Cambridge C1 and C2 and more). Every lesson gives you a few new words, a quick check, and smart reviews later, so the words stick and you climb lesson by lesson from your level up to Expert. Between lessons, new words reach you on a swipe feed and on your Home and Lock Screen widgets. 20,000+ advanced words, with meaning, example and pronunciation on every one.
+Lexfall teaches advanced English (B2 to C2) through short daily lessons on a path built for you. Pick your level and your field (healthcare, law, business or general English) or the exam you are preparing for (IELTS, OET, TOEFL, TOLES, PLAB, Cambridge C1 and C2 and more). Every lesson gives you a few new words, a quick check, and smart reviews later, so the words stick and you climb lesson by lesson from your level up to Expert. Between lessons, new words reach you on a swipe feed and, on iPhone, on your Home and Lock Screen widgets. 20,000+ advanced words, with meaning, example and pronunciation on every one.
 
 Key facts:
 
@@ -11,10 +11,10 @@ Key facts:
 - Five fields: General, Healthcare, Law, Business and New Words (recently coined language).
 - Word lists for 15 exams: IELTS, TOEFL, TOEIC, OET, PLAB, TOLES, PTE Academic, Duolingo English Test, Cambridge C1 Advanced, Cambridge C2 Proficiency, GRE Verbal, Linguaskill Business, Michigan ECPE, LanguageCert C1/C2 and Trinity ISE. Adding an exam makes your lessons and checks pull from its list.
 - 20,000+ advanced English words, each with a plain definition, a real example sentence, its CEFR level and audio pronunciation (British, American and other accents).
-- Between lessons: a swipe feed to keep the good ones, and Home Screen and Lock Screen widgets that show a new word every time you look (Save and Next buttons on iOS 17 and later).
+- Between lessons: a swipe feed to keep the good ones, and Home Screen and Lock Screen widgets on iPhone that show a new word every time you look (Save and Next buttons on iOS 17 and later).
 - Your library: saved words, your own notebook, the areas you follow. Add to Lexfall from the Share sheet in Safari or any app. Notebook export as text or CSV.
-- Pricing model: free to download, with a free trial (the monthly plan has a 14-day free trial). After the trial, a monthly or annual subscription unlocks every field, exam list and premium feature. Cancel any time in App Store or Google Play settings.
-- Platforms: iPhone (iOS 15.1 or later) and Android (Google Play: https://play.google.com/store/apps/details?id=com.gpeysack.lexfall).
+- Pricing model: free to download, with a free trial. After the trial, a monthly or annual subscription unlocks every field, exam list and premium feature. Cancel any time in App Store or Google Play settings.
+- Platforms: iPhone (iOS 16.4 or later) and Android (Google Play: https://play.google.com/store/apps/details?id=com.gpeysack.lexfall).
 - Lexfall teaches vocabulary. It is not a full exam course, does not mark your work, and is not affiliated with any exam body.
 
 ## App
