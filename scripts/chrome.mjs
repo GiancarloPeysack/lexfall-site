@@ -2,7 +2,7 @@
 // One source of truth. Used by build-words.mjs, build-lists.mjs and apply-chrome.mjs (hand-written pages).
 // Change it here, then run:  node scripts/apply-chrome.mjs && node scripts/build-lists.mjs && node scripts/build-words.mjs
 
-export const CSS_VERSION = 44;
+export const CSS_VERSION = 45;
 export const APP_ID = '6786614029';
 export const PT = '128225052'; // App Store provider token: every store link must carry it (attribution)
 export const STORE = (ct) => `https://apps.apple.com/app/id${APP_ID}?pt=${PT}&ct=${ct}`;
@@ -71,8 +71,8 @@ export const FOOT = () => `<footer class="site-foot">
         <p>Short daily lessons for advanced English. A path built for your field or exam, from your level up to Expert.</p>
         ${badges('web_foot')}
       </div>
-      <nav class="foot-col" aria-label="Learn"><b>Learn</b><a href="/word-lists">Word lists</a><a href="/words">Dictionary</a><a href="/blog">Blog</a><a href="/#how">How it works</a></nav>
-      <nav class="foot-col" aria-label="Work with us"><b>Work with us</b><a href="/creators">Creators</a><a href="/partners">Partners</a><a href="${PLAY.live ? PLAY.url : PLAY.waitlist}">Android</a><a href="/support">Support</a></nav>
+      <nav class="foot-col" aria-label="Learn"><b>Learn</b><a href="/word-lists">Word lists</a><a href="/words">Dictionary</a><a href="/blog">Blog</a><a href="/#how">How it works</a><a href="${PLAY.live ? PLAY.url : PLAY.waitlist}">Android app</a></nav>
+      <nav class="foot-col" aria-label="Work with us"><b>Work with us</b><a href="/creators">Creators</a><a href="/partners">Partners</a><a href="/support">Support</a></nav>
       <nav class="foot-col" aria-label="Legal"><b>Legal</b><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav>
     </div>
     <div class="wrap foot-copy">© 2026 Lexfall. All rights reserved. Apple, iPhone and App Store are trademarks of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</div>

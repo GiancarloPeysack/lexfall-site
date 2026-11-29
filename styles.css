@@ -21,7 +21,7 @@
   --ok:#5E7B45; --bad:#B25B3F;
   --forest:#2F4A3A; --forest-text:#F4F0E8; --forest-muted:#C9D2C4;
   --tint:rgba(251,248,241,.78);
-  --glass:rgba(251,248,241,.62); --glass-strong:rgba(251,248,241,.97); --sheen:rgba(255,255,255,.75);
+  --glass:rgba(251,248,241,.62); --glass-nav:rgba(251,248,241,.9); --glass-strong:rgba(251,248,241,.97); --sheen:rgba(255,255,255,.75);
   --glass-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 18px 48px -18px rgba(33,29,22,.28),0 2px 8px rgba(33,29,22,.05);
   --soft-shadow:0 10px 30px -14px rgba(33,29,22,.22);
   --pool:rgba(198,168,92,.22); --pool2:rgba(201,180,142,.28);
@@ -50,7 +50,7 @@
     --ok:#8FA76B; --bad:#C57B5B; --ex-text:#CABFA8;
     --forest:#1F3328; --forest-text:#ECE5D7; --forest-muted:#B9C3B2;
     --tint:rgba(34,30,24,.78);
-    --glass:rgba(28,24,18,.55); --glass-strong:rgba(28,24,18,.97); --sheen:rgba(255,255,255,.14);
+    --glass:rgba(28,24,18,.55); --glass-nav:rgba(28,24,18,.55); --glass-strong:rgba(28,24,18,.97); --sheen:rgba(255,255,255,.14);
     --glass-shadow:0 1px 0 rgba(255,255,255,.07) inset,0 22px 56px -20px rgba(0,0,0,.7),0 2px 8px rgba(0,0,0,.3);
     --soft-shadow:0 12px 34px -14px rgba(0,0,0,.6);
     --pool:rgba(197,176,125,.10); --pool2:rgba(91,102,112,.16);
@@ -121,7 +121,7 @@ main,header.nav,footer{position:relative;z-index:1}
 /* ---------------------------------------------------------------- nav (glass control bar) */
 header.nav{position:sticky;top:0;z-index:50;padding:10px 0 0}
 .nav-inner{display:flex;align-items:center;gap:12px;height:56px;border-radius:999px;padding:0 8px 0 14px;
-  background:var(--glass);box-shadow:var(--glass-shadow);-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%)}
+  background:var(--glass-nav);box-shadow:var(--glass-shadow);-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%)}
 @supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.nav-inner{background:var(--surface)}}
 header.nav .wrap.nav-inner{max-width:calc(var(--maxw) - 2*var(--gut));margin:0 var(--gut)}
 @media(min-width:1184px){header.nav .wrap.nav-inner{margin:0 auto}}
@@ -903,3 +903,10 @@ header.nav .wrap.nav-inner{max-width:calc(var(--maxw) - 2*var(--gut));margin:0 v
 .site-foot .ridge img{filter:var(--art-filter) sepia(.25) saturate(.8)}
 .facts b{white-space:nowrap}
 @media(max-width:759px){.facts b{font-size:26px}}
+/* round 4 (29 Nov): Fig. 02 phone sits higher so the panel has no dead band under it; panel links underline in both themes */
+@media(min-width:900px){#journey .pn-phone.ph-l{margin-top:20%;margin-left:-10%}}
+@media(max-width:899px){#journey .pn-phone.ph-l{margin-top:30%}}
+.panel .chip-more{text-decoration-color:color-mix(in srgb,var(--pt) 45%,transparent);text-underline-offset:.2em}
+.panel .chip-more:after{content:" \2192";text-decoration:none;display:inline-block;margin-left:.3em;transition:transform .2s}
+.panel .chip-more:hover:after{transform:translateX(3px)}
+@media(prefers-reduced-motion:reduce){.panel .chip-more:after{transition:none}}
