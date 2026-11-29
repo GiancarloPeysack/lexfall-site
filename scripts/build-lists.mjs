@@ -85,6 +85,9 @@ const STYLE = `<!-- chrome:head -->\n${HEAD_ASSETS}\n<!-- /chrome:head -->`;
 const navWith = (ct) => `<div class="ambient" aria-hidden="true"></div>\n<!-- chrome:nav ct=${ct} -->\n${NAV(ct)}\n<!-- /chrome:nav -->`;
 const FOOT = `<!-- chrome:foot -->\n${FOOTER()}\n<!-- /chrome:foot -->\n</body>\n</html>\n`;
 
+// Hub cards: the hero already says every word has a definition and a real example, so the
+// repeated "each with an example sentence..." tail is cut from each card (round 4, 29 Nov).
+const hubBlurb = (d) => d.replace(/,? (each )?with (a |an )?(clear |real |genuine )?(definition and )?(real |genuine )?example( sentence)?s?[^.]*\./, '.').replace(/,? each with [^.]*\./, '.');
 const head = ({ title, desc, url, jsonld }) => `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -206,8 +209,8 @@ ${cta(list.cta, list.ct)}
 
 // ---- hub ----------------------------------------------------------------------------------------
 const hubItems = (kind) => [
-  ...built.filter((l) => (l.pool.exams ? 'exam' : 'topic') === kind).map((l) => ({ slug: l.slug, name: l.h1.split(':')[0], blurb: l.desc })),
-  ...EXISTING.filter((e) => e.kind === kind).map((e) => ({ slug: e.slug, name: e.name, blurb: fs.readFileSync(path.join(ROOT, e.slug + '.html'), 'utf8').match(/<meta name="description" content="([^"]*)"/)[1].replace(/&amp;/g, '&') })),
+  ...built.filter((l) => (l.pool.exams ? 'exam' : 'topic') === kind).map((l) => ({ slug: l.slug, name: l.h1.split(':')[0], blurb: hubBlurb(l.desc) })),
+  ...EXISTING.filter((e) => e.kind === kind).map((e) => ({ slug: e.slug, name: e.name, blurb: hubBlurb(fs.readFileSync(path.join(ROOT, e.slug + '.html'), 'utf8').match(/<meta name="description" content="([^"]*)"/)[1].replace(/&amp;/g, '&')) })),
 ].sort((a, b) => a.name.localeCompare(b.name));
 const hubUrl = `${SITE}/word-lists`;
 const hubDesc = 'Free English vocabulary lists for exams (TOEFL, TOEIC, IELTS, OET, PLAB, TOLES, Cambridge, PTE) and professions (nursing, law, finance), with examples.';

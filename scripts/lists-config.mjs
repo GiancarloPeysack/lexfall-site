@@ -68,7 +68,7 @@ export const LISTS = [
     slug: 'cambridge-c1-advanced-vocabulary', eyebrow: 'Cambridge C1 Advanced', ct: 'web_lp_cae',
     title: 'C1 Advanced (CAE) Vocabulary List with Examples',
     h1: 'C1 Advanced (CAE) Vocabulary List with Examples',
-    desc: 'A Cambridge C1 Advanced (CAE) vocabulary list: the precise adjectives, verbs and nouns that Reading and Use of English and Writing reward, with examples.',
+    desc: 'A Cambridge C1 Advanced (CAE) vocabulary list: the adjectives, verbs and nouns that Reading and Use of English and Writing reward, with examples.',
     lede: 'At C1, a good answer and a strong one are often separated by a single word. This list collects the words that do that work.',
     intro: [
       'C1 Advanced tests whether you can use English flexibly and precisely. The Reading and Use of English paper asks you to choose between near-synonyms and to build the right form of a word, and the Writing paper rewards a range of vocabulary used naturally. Knowing that someone feels <em>trepidation</em> rather than just fear, or that a club lacks the <em>wherewithal</em> rather than the money, is exactly the skill being tested.',
