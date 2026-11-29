@@ -913,3 +913,6 @@ header.nav .wrap.nav-inner{max-width:calc(var(--maxw) - 2*var(--gut));margin:0 v
 @media(max-width:759px){.trio{-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent 98%);mask-image:linear-gradient(90deg,#000 80%,transparent 98%)}}
 /* round 4: on phones the footer ridge keeps its height (was a ~50px strip with a dot for a flag); crop around the flag */
 @media(max-width:640px){.site-foot .ridge img{height:120px;object-fit:cover;object-position:84% 100%}}
+/* round 4: word level as a small pill in the meta line (was a lone stat tile plus a footnote) */
+.headline-meta .lvl{display:inline-block;margin-left:12px;padding:1px 9px;border-radius:999px;border:1px solid var(--line2);font-size:13px;letter-spacing:.06em;vertical-align:2px;color:var(--muted)}
+.az a,.az span{flex:none}

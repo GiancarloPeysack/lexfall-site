@@ -69,8 +69,10 @@ for (const e of entries) {
 }
 for (const list of groups.values()) {
   list.forEach((e, i) => {
-    const rel = [];
-    for (let d = 1; rel.length < Math.min(8, list.length - 1); d++) rel.push(list[(i + d) % list.length]);
+    // neighbours in the topic (round 4, 29 Nov: a word near Z used to list the topic's first words)
+    // a window of 9 around the word, shifted (not wrapped) at the ends of the topic
+    const n = Math.min(8, list.length - 1), start = Math.max(0, Math.min(i - 4, list.length - 1 - n));
+    const rel = list.slice(start, start + n + 1).filter((x) => x !== e);
     e.related = rel;
   });
 }
@@ -108,7 +110,7 @@ const cta = (line) => `
     <div class="cta" id="get">
       <p>${line}</p>
       ${badges('web_word')}
-      <small>Lexfall teaches words like these in short daily lessons on a path built for your field or exam, then smart reviews make them stick. Free to download. After a free trial, a subscription unlocks every field. On iPhone (iOS 16.4 or later) and Android.</small>
+      <small>Free to download. After a free trial, a subscription unlocks every field. On iPhone (iOS 16.4 or later) and Android.</small>
       <div class="qr"><img src="/brand/qr-appstore.svg" alt="QR code that opens Lexfall on the App Store" width="104" height="104" loading="lazy"><div><b>On a computer?</b><span>Scan with your iPhone camera.</span></div></div>
     </div>
 `;
@@ -148,9 +150,6 @@ function wordPage(e) {
         ${s.etymology ? `<p class="meta-line"><b>Origin:</b> ${esc(s.etymology)}</p>` : ''}
         <p class="meta-line"><b>Topic:</b> <a href="/words/field/${FIELD[s.field].hub}#${slugify(s.topic)}">${esc(s.topic)}</a> in ${esc(FIELD[s.field].name)}</p>
       </section>`).join('');
-  const stats = [
-    e.level && `<div><b>${e.level}</b><span>CEFR level</span></div>`,
-  ].filter(Boolean).join('');
   const rel = e.related?.length ? `
     <h2 class="h-sub">More ${esc(FIELD[p.field].short.toLowerCase())} words: ${esc(p.topic)}</h2>
     <ul class="related">${e.related.map((r) => `<li><a href="/words/${r.slug}">${esc(r.word)}</a></li>`).join('')}</ul>` : '';
@@ -159,10 +158,8 @@ function wordPage(e) {
   <article class="wrap word-page">
     <p class="crumbs"><a href="/words">Words</a> / <a href="/words/letter/${e.letter === '0' ? 'a' : e.letter}">${e.letter === '0' ? '#' : e.letter.toUpperCase()}</a> / <a href="/words/field/${FIELD[p.field].hub}">${esc(FIELD[p.field].short)}</a></p>
     <h1>${esc(e.word)}</h1>
-    <p class="headline-meta">${!multi ? `<span class="pos">${esc(posName(p.pos))}</span>` : ''}${e.ipa ? `<span class="ipa">/${esc(e.ipa)}/</span>` : ''}</p>
-    ${stats ? `<div class="stats">${stats}</div>` : ''}
+    <p class="headline-meta">${!multi ? `<span class="pos">${esc(posName(p.pos))}</span>` : ''}${e.ipa ? `<span class="ipa">/${esc(e.ipa)}/</span>` : ''}${e.level ? `<span class="lvl" title="CEFR level: the word's real difficulty, from A1 to C2">${e.level}</span>` : ''}</p>
     ${senses}
-    <p class="note">Level is the word's real difficulty on the CEFR scale, from A1 to C2.</p>
     ${cta(`Learn words like <em>${esc(e.word)}</em> in short daily lessons, with smart reviews that make them stick.`)}
     ${rel}
     ${letterNav(null)}
