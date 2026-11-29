@@ -802,7 +802,6 @@ header.nav .wrap.nav-inner{max-width:calc(var(--maxw) - 2*var(--gut));margin:0 v
 .pn-copy ul:not(.chips) li::before{background:var(--pm);opacity:.5}
 .facts{grid-template-columns:repeat(3,1fr);max-width:720px}
 @media(min-width:760px){.facts{grid-template-columns:repeat(3,1fr)}}
-.wcard:not(:first-child) .wcard-icon,.wcard:not(:first-child) .wcard-now{display:none}
 @media(max-width:899px){.nav-cta,.goal-chip{min-height:44px}.goal-q{flex-basis:100%;text-align:center}}
 /* hero: the lesson card on a phone over the plate */
 .ed-hero-art{display:grid}
@@ -910,3 +909,5 @@ header.nav .wrap.nav-inner{max-width:calc(var(--maxw) - 2*var(--gut));margin:0 v
 .panel .chip-more:after{content:" \2192";text-decoration:none;display:inline-block;margin-left:.3em;transition:transform .2s}
 .panel .chip-more:hover:after{transform:translateX(3px)}
 @media(prefers-reduced-motion:reduce){.panel .chip-more:after{transition:none}}
+/* round 4: phone carousel fades out at the right edge instead of a hard cut through the next caption */
+@media(max-width:759px){.trio{-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent 98%);mask-image:linear-gradient(90deg,#000 80%,transparent 98%)}}

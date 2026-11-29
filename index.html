@@ -338,7 +338,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
     wordsEl=document.getElementById('fieldRevealWords'), ctaEl=document.getElementById('fieldCta'),
     ctaTopicEl=document.getElementById('fieldCtaTopic'), readEl=document.getElementById('fieldRead'), box=document.getElementById('fieldReveal');
   const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-  function card(x){return '<div class="wcard"><img class="wcard-icon" src="/brand/icon-128.png?v=38" alt="" width="40" height="40"><div class="wcard-body"><div class="wcard-top"><b>'+esc(x.word)+'</b><span class="wcard-now">now</span></div><div class="wcard-def">('+x.pos+') '+esc(x.def)+'</div></div></div>';}
+  function card(x,i){return '<div class="wcard"><img class="wcard-icon" src="/brand/icon-128.png?v=38" alt="" width="40" height="40"><div class="wcard-body"><div class="wcard-top"><b>'+esc(x.word)+'</b><span class="wcard-now">'+(['now','1h','3h'][i]||'')+'</span></div><div class="wcard-def">('+x.pos+') '+esc(x.def)+'</div></div></div>';}
   function reveal(f){
     picker.querySelectorAll('.field-opt').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.field===f)));
     topicEl.textContent=TOPIC[f];
