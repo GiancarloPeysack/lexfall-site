@@ -916,3 +916,19 @@ header.nav .wrap.nav-inner{max-width:calc(var(--maxw) - 2*var(--gut));margin:0 v
 /* round 4: word level as a small pill in the meta line (was a lone stat tile plus a footnote) */
 .headline-meta .lvl{display:inline-block;margin-left:12px;padding:1px 9px;border-radius:999px;border:1px solid var(--line2);font-size:13px;letter-spacing:.06em;vertical-align:2px;color:var(--muted)}
 .az a,.az span{flex:none}
+/* round 5 (30 Nov): word-list hub cards are whole-card links (title loses its underline, the card lifts on hover,
+   the arrow says "open"); keyboard focus rings the whole card */
+.hub-list li{position:relative;transition:background-color .2s}
+.hub-list a{text-decoration:none}
+.hub-list a::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.hub-list a:focus-visible{outline:none}
+.hub-list li:has(a:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.hub-list li::after{content:"\2192";position:absolute;right:18px;top:16px;font-size:18px;color:var(--muted);transition:transform .2s,color .2s}
+.hub-list li{padding-right:44px}
+.hub-list li:hover{background:color-mix(in srgb,var(--tint) 60%,var(--line2))}
+.hub-list li:hover::after{transform:translateX(3px);color:var(--text)}
+@media(prefers-reduced-motion:reduce){.hub-list li,.hub-list li::after{transition:none}}
+/* round 5: the home closer sat 176px above the footer ridge on desktop (section 104 + footer 72), more air than any
+   gap above it; the ridge now reads as the ground the closer card stands on */
+#download.section{padding-bottom:16px}
+@media(min-width:900px){#download.section{padding-bottom:24px}}
