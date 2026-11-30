@@ -936,3 +936,6 @@ header.nav .wrap.nav-inner{max-width:calc(var(--maxw) - 2*var(--gut));margin:0 v
 .page-head.offer{padding-bottom:24px}
 .page-head.offer .small{color:var(--faint);font-size:14px;line-height:1.55;max-width:40ch;margin:22px auto 0}
 .page-head.offer .small a{color:var(--link);text-decoration:underline;text-underline-offset:2px}
+/* round 5: legal pages get a spot like Support (reading glasses on Privacy, papers and pencil on Terms) */
+.doc-spot[src*="obj-glasses"]{width:140px}
+.doc-spot[src*="obj-papers-pencil"]{width:96px}
