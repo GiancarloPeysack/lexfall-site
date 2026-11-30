@@ -1,6 +1,8 @@
 // Cookieless site analytics: page views + store-button clicks to PostHog (same project as the app).
 // No cookies, no localStorage, no person profiles. The id lives in sessionStorage and dies with the tab.
 // Only runs on the live host, so previews and local files never send events.
+// Each page also sends one $pageleave with time on page, scroll depth and whether the visitor interacted,
+// plus browser/OS/device, timezone and language, which together tell real people from crawlers.
 (function () {
   if (location.hostname !== 'lexfall.app' || navigator.webdriver) return;
   var KEY = 'phc_wr4FWciirig5FRsyhRkVR8whjEQ7TFaiX6c5WBs7jobW';
@@ -18,13 +20,26 @@
   var refHost = '';
   try { refHost = ref ? new window.URL(ref).hostname : ''; } catch (e) {}
 
+  var ua = navigator.userAgent || '';
+  var browser = /Edg\//.test(ua) ? 'Edge' : /OPR\//.test(ua) ? 'Opera' : /SamsungBrowser/.test(ua) ? 'Samsung Internet'
+    : /CriOS|Chrome\//.test(ua) ? 'Chrome' : /FxiOS|Firefox\//.test(ua) ? 'Firefox' : /Safari\//.test(ua) ? 'Safari' : 'Other';
+  var os = /iPhone|iPad|iPod/.test(ua) ? 'iOS' : /Android/.test(ua) ? 'Android' : /Mac OS X/.test(ua) ? 'Mac OS X'
+    : /Windows/.test(ua) ? 'Windows' : /CrOS/.test(ua) ? 'Chrome OS' : /Linux/.test(ua) ? 'Linux' : 'Other';
+  var device = /iPad|Tablet/.test(ua) || (/Android/.test(ua) && !/Mobile/.test(ua)) ? 'Tablet' : /Mobi|iPhone|Android/.test(ua) ? 'Mobile' : 'Desktop';
+  var tz = '';
+  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+  var inApp = /Instagram|FBAN|FBAV|TikTok|musical_ly|Bytedance|LinkedInApp|Snapchat|Line\//.exec(ua);
+
   function base() {
     var p = {
       $lib: 'web', $process_person_profile: false, $session_id: sid,
       $current_url: location.href, $host: location.hostname, $pathname: location.pathname,
       $referrer: ref || '$direct', $referring_domain: refHost || '$direct',
-      $screen_width: screen.width, $viewport_width: innerWidth
+      $screen_width: screen.width, $viewport_width: innerWidth,
+      $raw_user_agent: ua, $browser: browser, $os: os, $device_type: device,
+      timezone: tz, language: navigator.language || '', touch: navigator.maxTouchPoints > 0
     };
+    if (inApp) p.in_app = inApp[0];
     ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'ct'].forEach(function (k) {
       if (q.get(k)) p[k] = q.get(k);
     });
@@ -40,6 +55,25 @@
     } catch (e) {}
     try { fetch(URL, { method: 'POST', body: body, keepalive: true, headers: { 'Content-Type': 'text/plain' } }); } catch (e) {}
   }
+
+  var start = Date.now(), maxScroll = 0, interacted = false, left = false;
+  function depth() {
+    var h = document.documentElement.scrollHeight - innerHeight;
+    var d = h > 0 ? Math.round(100 * scrollY / h) : 100;
+    if (d > maxScroll) maxScroll = Math.min(100, d);
+  }
+  function touched() { interacted = true; }
+  addEventListener('scroll', function () { depth(); interacted = true; }, { passive: true });
+  ['pointerdown', 'keydown', 'touchstart'].forEach(function (t) { addEventListener(t, touched, { passive: true, capture: true }); });
+
+  function leave() {
+    if (left) return;
+    left = true;
+    depth();
+    send('$pageleave', { time_on_page_s: Math.round((Date.now() - start) / 1000), max_scroll_pct: maxScroll, interacted: interacted });
+  }
+  addEventListener('pagehide', leave);
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') leave(); });
 
   send('$pageview', {});
 

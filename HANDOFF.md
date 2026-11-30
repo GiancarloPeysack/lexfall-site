@@ -82,5 +82,6 @@ Store links carry campaign tokens: `web_home` (hero, nav, download), `web_qr`, `
 
 ## Analytics (2026-11-30)
 - `/a.js` sends cookieless `$pageview` + `store_click` (store = ios / android / get) events to PostHog project 637475 (same project as the app; filter `properties.$lib = 'web'`). No cookies, no localStorage, no person profiles: the id lives in sessionStorage, one per tab. Only fires on host lexfall.app and skips `navigator.webdriver`, so previews and headless tests send nothing.
+- Each page also sends one `$pageleave` (time_on_page_s, max_scroll_pct, interacted) and every event carries $browser, $os, $device_type, $raw_user_agent, timezone, language, touch and in_app (Instagram/TikTok/etc. in-app browser). Bot tells: timezone not matching the IP country, interacted=false with 0 s, raw-IP referrers.
 - Loaded from `HEAD_ASSETS` in `scripts/chrome.mjs` (so every generator keeps it). `connect-src` allows `https://us.i.posthog.com` via `scripts/csp.mjs`. `/widget` (Notion embed) is left out on purpose.
 - Visitors per day: `select toDate(timestamp), count(distinct properties.$session_id), count() from events where event='$pageview' and properties.$lib='web' group by 1`. Store clicks: same query with event='store_click', grouped by properties.store.
