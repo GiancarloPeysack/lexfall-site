@@ -932,3 +932,7 @@ header.nav .wrap.nav-inner{max-width:calc(var(--maxw) - 2*var(--gut));margin:0 v
    gap above it; the ridge now reads as the ground the closer card stands on */
 #download.section{padding-bottom:16px}
 @media(min-width:900px){#download.section{padding-bottom:24px}}
+/* round 5: /offer (win-back email landing) in the sub-page layout: spot art, real button, small print under it */
+.page-head.offer{padding-bottom:24px}
+.page-head.offer .small{color:var(--faint);font-size:14px;line-height:1.55;max-width:40ch;margin:22px auto 0}
+.page-head.offer .small a{color:var(--link);text-decoration:underline;text-underline-offset:2px}
