@@ -33,7 +33,7 @@ const policy = (ancestors) => [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: https:",
   "font-src 'self' data:",
-  `connect-src 'self' ${SUPABASE_FN}`,
+  `connect-src 'self' ${SUPABASE_FN} https://us.i.posthog.com`,
   "frame-src 'self'",
   `frame-ancestors ${ancestors}`,
   "base-uri 'self'",

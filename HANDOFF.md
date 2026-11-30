@@ -79,3 +79,8 @@ Store links carry campaign tokens: `web_home` (hero, nav, download), `web_qr`, `
 - Scene art: `scripts/art/export-scenes.sh <art/raw>` -> `/art/scene-<name>-600|1200.(avif|webp)`, `?v=34`. Screens re-exported from `../2026-11-10/captures` (+ new `screen-library`), `?v=34`.
 - Positioning (owner 2026-11-17, `~/Downloads/Lexfall/marketing/2026-11-17-run/positioning.md`): the daily LESSON PATH leads; feed and widgets are supporting features. Hero, meta, OG, JSON-LD, FAQ (+ FAQPage JSON-LD regenerated from the visible FAQ), llms.txt, llms-full.txt, footer (chrome.mjs), word pages, list pages, article CTAs, creators, support, google-play, notion pages and the /widget CTA were swept. og-image.png re-rendered from scripts/og.html (`?v=34` on all og:image refs).
 - terms.html body wording left alone (legal text, owner call).
+
+## Analytics (2026-11-30)
+- `/a.js` sends cookieless `$pageview` + `store_click` (store = ios / android / get) events to PostHog project 637475 (same project as the app; filter `properties.$lib = 'web'`). No cookies, no localStorage, no person profiles: the id lives in sessionStorage, one per tab. Only fires on host lexfall.app and skips `navigator.webdriver`, so previews and headless tests send nothing.
+- Loaded from `HEAD_ASSETS` in `scripts/chrome.mjs` (so every generator keeps it). `connect-src` allows `https://us.i.posthog.com` via `scripts/csp.mjs`. `/widget` (Notion embed) is left out on purpose.
+- Visitors per day: `select toDate(timestamp), count(distinct properties.$session_id), count() from events where event='$pageview' and properties.$lib='web' group by 1`. Store clicks: same query with event='store_click', grouped by properties.store.
