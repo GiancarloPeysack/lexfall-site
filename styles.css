@@ -944,3 +944,8 @@ header.nav .wrap.nav-inner{max-width:calc(var(--maxw) - 2*var(--gut));margin:0 v
    through behind the wordmark */
 .nav-cta.btn-primary{background:var(--text);color:var(--bg)}
 @media(prefers-color-scheme:dark){:root{--glass-nav:rgba(22,19,15,.9)}}
+/* round 5 critique: the widget phone was 40% empty wallpaper plus the retired L+leaf icon; the trio's middle item is
+   now the two real widgets, cropped from the same capture, on a stage as tall as the phones (captions stay level) */
+.widget-stage{width:min(220px,62vw);aspect-ratio:220/464;display:flex;align-items:center;justify-content:center}
+.widget-tile{width:122%;max-width:none;height:auto;border-radius:30px;box-shadow:0 30px 60px -24px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06);transform:rotate(-2deg)}
+@media(max-width:759px){.widget-tile{width:112%}}
