@@ -79,7 +79,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .prose a:hover,.inl:hover{text-decoration-color:var(--accent)}
 
 /* ambient backdrop: soft warm light behind glass (static, no motion) */
-.ambient{position:absolute;inset:0 0 auto 0;height:1400px;pointer-events:none;z-index:0;
+.ambient{position:absolute;inset:0 0 auto 0;height:min(1400px,100%);pointer-events:none;z-index:0;
   background:radial-gradient(60% 50% at 18% 12%,var(--pool),transparent 70%),radial-gradient(50% 45% at 86% 26%,var(--pool2),transparent 72%)}
 main,header.nav,footer{position:relative;z-index:1}
 
