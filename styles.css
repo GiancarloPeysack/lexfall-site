@@ -719,7 +719,7 @@ header.nav .wrap.nav-inner{max-width:calc(var(--maxw) - 2*var(--gut));margin:0 v
 }
 @keyframes wordIn{from{opacity:0;transform:translateY(.42em) rotate(1.5deg);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
 
-/* outcome chips: the visitor names the outcome first (exam, licence, work) */
+/* outcome chips: the visitor names the outcome first (exam, work, everyday life) */
 .goal{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0 4px;justify-content:center}
 @media(min-width:900px){.goal{justify-content:flex-start}}
 .goal-q{font-family:var(--mono);font-size:12px;letter-spacing:.4px;color:var(--muted);margin-right:2px}
@@ -949,3 +949,7 @@ header.nav .wrap.nav-inner{max-width:calc(var(--maxw) - 2*var(--gut));margin:0 v
 .widget-stage{width:min(220px,62vw);aspect-ratio:220/464;display:flex;align-items:center;justify-content:center}
 .widget-tile{width:122%;max-width:none;height:auto;border-radius:30px;box-shadow:0 30px 60px -24px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06);transform:rotate(-2deg)}
 @media(max-width:759px){.widget-tile{width:112%}}
+
+/* 2026-12-02 hero line "Advanced English / for work, exams / and life": desktop breaks after English, "and life" never splits */
+.hb{display:none}
+@media(min-width:900px){.hb{display:inline}}
