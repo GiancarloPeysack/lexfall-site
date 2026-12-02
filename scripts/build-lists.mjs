@@ -104,7 +104,7 @@ const head = ({ title, desc, url, jsonld }) => `<!DOCTYPE html>
 <meta property="og:image" content="${SITE}/og-image.png?v=40">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Lexfall: Short daily lessons for advanced English">
+<meta property="og:image:alt" content="Lexfall: Advanced English for work, exams and life">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(desc)}">

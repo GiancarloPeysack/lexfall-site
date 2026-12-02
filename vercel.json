@@ -36,6 +36,18 @@
       "permanent": true
     },
     {
+      "source": "/get/producthunt2",
+      "missing": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(iPhone|iPad|iPod|Android).*"
+        }
+      ],
+      "destination": "/producthunt",
+      "permanent": false
+    },
+    {
       "source": "/get/:src",
       "has": [
         {
