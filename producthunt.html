@@ -17,6 +17,16 @@
 <link rel="stylesheet" href="/styles.css?v=46">
 <script src="/a.js?v=1" defer></script>
 <!-- /chrome:head -->
+<style>
+/* /producthunt only: the QR is the install path on a computer, the code is the offer (the one gold object) */
+.ph .ph-get{margin-top:26px}
+.ph .qr img{width:128px;height:128px}
+.ph .badges{margin-top:14px}
+.ph .offer-line{color:var(--muted);font-size:16px;line-height:1.6;max-width:46ch;margin:26px auto 0}
+.ph .code{display:inline-block;font-family:var(--sans);font-weight:700;letter-spacing:1px;padding:1px 10px;border-radius:8px;border:1.5px solid var(--accent);color:var(--text);white-space:nowrap}
+.ph.page-head.offer{padding-bottom:0}
+@media(min-width:900px){.ph.page-head{min-height:calc(100vh - 200px)}}
+</style>
 </head>
 <body>
 <div class="ambient" aria-hidden="true"></div>
@@ -48,14 +58,14 @@
 </header>
 <!-- /chrome:nav -->
 <main id="main" class="wrap">
-  <div class="page-head offer">
+  <div class="page-head offer ph">
     <picture><source type="image/avif" srcset="/art/obj-flag-hill-240.avif 1x, /art/obj-flag-hill-480.avif 2x"><img class="spot" src="/art/obj-flag-hill-240.webp" srcset="/art/obj-flag-hill-240.webp 1x, /art/obj-flag-hill-480.webp 2x" width="150" height="99" alt="" decoding="async"></picture>
     <span class="eyebrow">Hello, Product Hunt</span>
     <h1>Advanced English for work, exams and life.</h1>
     <p class="sub">Short daily lessons on a path built for your goal: your field, your exam or everyday English. 20,000+ B2 to C2 words, word lists for 15 exams.</p>
+    <div class="cta-row ph-get" id="download"><div class="qr glass"><img src="/brand/qr-producthunt.svg" alt="QR code that opens Lexfall on the App Store or Google Play" width="92" height="92" loading="lazy"><div><b>Get it on your phone</b><span>Point your camera at the code. iPhone or Android.</span></div></div></div>
     <div class="badges"><a class="badge" href="https://apps.apple.com/app/id6786614029?pt=128225052&ct=producthunt2" aria-label="Download on the App Store"><svg class="badge-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 12.04c-.03-2.6 2.13-3.85 2.22-3.91-1.21-1.77-3.09-2.02-3.76-2.05-1.6-.16-3.12.94-3.93.94-.81 0-2.06-.92-3.39-.89-1.74.03-3.35 1.01-4.25 2.57-1.81 3.14-.46 7.79 1.3 10.34.86 1.25 1.88 2.65 3.22 2.6 1.29-.05 1.78-.83 3.34-.83 1.56 0 2 .83 3.37.81 1.39-.03 2.27-1.27 3.12-2.53.98-1.45 1.39-2.85 1.41-2.92-.03-.01-2.7-1.04-2.73-4.13zM14.53 4.6c.71-.86 1.19-2.06 1.06-3.25-1.02.04-2.26.68-2.99 1.54-.65.76-1.23 1.98-1.08 3.15 1.14.09 2.3-.58 3.01-1.44z"/></svg><span><small>Download on the</small><b>App Store</b></span></a><a class="badge" href="https://play.google.com/store/apps/details?id=com.gpeysack.lexfall&amp;referrer=utm_source%3Dproducthunt2%26utm_medium%3Dlink" aria-label="Get it on Google Play"><svg class="badge-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 1.8 13.4 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1z" fill="#34A853"/><path d="m16.8 8.6-3.4 3.4-9.8-10.2c.2-.1.5-.2.8-.2.3 0 .5.1.8.2l11.6 6.8z" fill="#4285F4"/><path d="m16.8 15.4-11.6 6.8c-.3.1-.5.2-.8.2-.3 0-.6-.1-.8-.2L13.4 12l3.4 3.4z" fill="#EA4335"/><path d="m21 12c0 .5-.3 1-.7 1.2l-3.5 2.2-3.4-3.4 3.4-3.4 3.5 2.2c.4.2.7.7.7 1.2z" fill="#FBBC04"/></svg><span><small>Get it on</small><b>Google Play</b></span></a></div>
-    <div class="cta-row"><div class="qr glass"><img src="/brand/qr-producthunt.svg" alt="QR code that opens Lexfall on the App Store or Google Play" width="92" height="92" loading="lazy"><div><b>On a computer?</b><span>Scan with your phone camera, iPhone or Android.</span></div></div></div>
-    <p class="small">Product Hunt offer: 90 days of Lexfall Pro. In the app, open Profile, tap Redeem a code and enter <b>PRODUCTHUNT</b>.</p>
+    <p class="offer-line">Product Hunt offer: 90 days of Lexfall Pro. In the app, open Profile, tap Redeem a code and enter <span class="code">PRODUCTHUNT</span>.</p>
   </div>
 </main>
 
