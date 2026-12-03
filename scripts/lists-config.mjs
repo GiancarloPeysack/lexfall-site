@@ -292,4 +292,6 @@ export const COMPARE = {
   'nursing-english-vocabulary': ['best-oet-vocabulary-apps', 'Our comparison of OET vocabulary apps for nurses and doctors'],
   'cambridge-c1-advanced-vocabulary': ['best-advanced-english-vocabulary-apps', 'Our comparison of apps for advanced English vocabulary'],
   'cambridge-c2-proficiency-vocabulary': ['best-advanced-english-vocabulary-apps', 'Our comparison of apps for advanced English vocabulary'],
+  'linguaskill-business-vocabulary': ['best-business-english-vocabulary-apps', 'Our comparison of business English vocabulary apps for professionals'],
+  'negotiation-vocabulary': ['best-business-english-vocabulary-apps', 'Our comparison of business English vocabulary apps for professionals'],
 };
