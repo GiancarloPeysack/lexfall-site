@@ -994,3 +994,12 @@ main.doc{padding-bottom:0}
 @media(min-width:960px){.nt-spot{display:block;position:absolute;right:calc(var(--gut) + 24px);top:36px}.nt-spot img{filter:var(--art-filter)}}
 .nt .tpl .mock .co{margin-top:0}
 .doc .updated.lead{color:var(--muted);font-size:19px;line-height:1.55;max-width:52ch}
+@media(min-width:640px){.deal{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.guide{padding:20px 0 0;border-top:1px solid var(--line2)}
+.doc .faq{margin-top:12px}
+.script{background:none;border-radius:0;border-top:1px solid var(--line2);padding:20px 0 4px;margin:0}
+#scripts .mut + .script{margin-top:18px}
+.script:last-of-type{border-bottom:1px solid var(--line2);padding-bottom:20px}
+.callout{background:none;border-radius:0;border-left:2px solid var(--line2);padding:4px 0 4px 18px}
+.btn-outline{background:none;color:var(--text);box-shadow:inset 0 0 0 1px var(--line2)}
+.btn-outline:hover{box-shadow:inset 0 0 0 1px var(--muted)}
