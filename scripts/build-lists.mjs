@@ -9,7 +9,7 @@
 // build-words.mjs and apply-chrome.mjs, so every page has the same nav and footer.
 import fs from 'node:fs';
 import path from 'node:path';
-import { LISTS, EXISTING } from './lists-config.mjs';
+import { LISTS, EXISTING, COMPARE } from './lists-config.mjs';
 import { HEAD_ASSETS, NAV, FOOT as FOOTER, STORE as STORE_URL, badges } from './chrome.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
@@ -194,7 +194,7 @@ ${sections}
     <h2>Learning the list, not just reading it</h2>
     <p>Reading a list once does not make the words yours. Lexfall is a daily lesson path for advanced English: short lessons teach words like these, then smart reviews bring each one back just before you would forget it. This page shows ${chosen.length} of the ${poolSize.toLocaleString('en-US')} words on this list in the app.</p>
     <p>It does not coach the exam or mark your work. It builds the vocabulary those things draw on.</p>
-${list.owner ? `\n    <p class="disclaimer">This article is about vocabulary, not exam coaching. ${list.owner} Lexfall is not affiliated with or endorsed by it.</p>\n` : ''}
+${COMPARE[list.slug] ? `    <p>Choosing an app to learn with? <a href="/${COMPARE[list.slug][0]}">${COMPARE[list.slug][1]}</a> sets the options side by side, with their limits and ours.</p>\n` : ''}${list.owner ? `\n    <p class="disclaimer">This article is about vocabulary, not exam coaching. ${list.owner} Lexfall is not affiliated with or endorsed by it.</p>\n` : ''}
 ${cta(list.cta, list.ct)}
 
     <p class="more">More: ${related.map((r) => `<a href="/${r.slug}">${esc(r.name)}</a>`).join(' · ')} · <a href="/word-lists">All word lists</a></p>

@@ -282,3 +282,14 @@ export const EXISTING = [
   { slug: 'business-english-vocabulary', name: 'Business English Vocabulary', kind: 'topic' },
   { slug: 'legal-english-for-lawyers', name: 'Legal English for Lawyers', kind: 'topic' },
 ];
+
+// List pages that point readers to the matching app comparison page (best-*.html, hand-written).
+export const COMPARE = {
+  'toles-legal-english-vocabulary': ['best-legal-english-apps', 'Our comparison of legal English apps for lawyers and TOLES'],
+  'contract-law-vocabulary': ['best-legal-english-apps', 'Our comparison of legal English apps for lawyers and TOLES'],
+  'criminal-law-vocabulary': ['best-legal-english-apps', 'Our comparison of legal English apps for lawyers and TOLES'],
+  'oet-letter-writing-vocabulary': ['best-oet-vocabulary-apps', 'Our comparison of OET vocabulary apps for nurses and doctors'],
+  'nursing-english-vocabulary': ['best-oet-vocabulary-apps', 'Our comparison of OET vocabulary apps for nurses and doctors'],
+  'cambridge-c1-advanced-vocabulary': ['best-advanced-english-vocabulary-apps', 'Our comparison of apps for advanced English vocabulary'],
+  'cambridge-c2-proficiency-vocabulary': ['best-advanced-english-vocabulary-apps', 'Our comparison of apps for advanced English vocabulary'],
+};
