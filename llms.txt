@@ -42,6 +42,16 @@ Key facts:
 - [USMLE English for IMGs](https://lexfall.app/usmle-english-for-imgs)
 - [All word lists](https://lexfall.app/word-lists)
 
+## App comparisons
+
+Written by Lexfall, which is one of the apps compared. Each page gives every app (Lexfall included) a "best for", strengths and honest limits, with App Store prices and rating counts checked on 3 December 2026.
+
+- [Best apps for advanced English vocabulary (C1 and C2), 2026](https://lexfall.app/best-advanced-english-vocabulary-apps): Anki, WordUp, Vocabulary (Monkey Taps), Vocabulary.com, Quizlet, Magoosh GRE Flashcards, Elevate, Word of the Day and Lexfall, with a comparison table
+- [Best OET vocabulary apps for nurses and doctors, 2026](https://lexfall.app/best-oet-vocabulary-apps): OET vocabulary apps, plus which apps to use for mock tests and speaking (E2 Language, PREP-it OET, Oety)
+- [Best IELTS vocabulary apps for band 7 and above, 2026](https://lexfall.app/best-ielts-vocabulary-apps)
+- [Best legal English apps for lawyers and TOLES, 2026](https://lexfall.app/best-legal-english-apps): legal terminology apps, and Lexfall's TOLES word list and Law field
+- [Best business English vocabulary apps for professionals, 2026](https://lexfall.app/best-business-english-vocabulary-apps): business vocabulary apps (Business English: Learn Words, Vocab: Workplace English, Lexfall), plus listening (Business English Pod, Babbel), speaking (ELSA Speak, BoldVoice, Lingogo) and tutors (Cambly, Preply)
+
 ## Vocabulary by field
 
 - [Business English vocabulary](https://lexfall.app/business-english-vocabulary)
