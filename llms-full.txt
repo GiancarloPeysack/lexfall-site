@@ -244,5 +244,8 @@ If you like WordUp's approach but want something simpler or cheaper, WordPal (a 
 ### [Anki alternatives for English vocabulary without making your own cards, 2027](https://lexfall.app/anki-alternatives-premade-vocabulary)
 
 If you like Anki itself, download a shared deck from AnkiWeb and keep its scheduling. If you want ready-made decks in a friendlier app, Noji (formerly Anki Pro, a different developer) has about 50,000 of them, and Quizlet has the biggest library of user-made sets. If you would rather not manage decks at all, choose a vocabulary course with review built in: WordUp for common words (B1 to C1), Atlas for a levelled curriculum, Lexfall (which we make) for B2 to C2 words for work and exams, Clozemaster for words in sentences, and Magoosh's free flashcards for GRE, TOEFL or IELTS. (Checked 2 January 2027.)
+### [Best apps for Cambridge C1 Advanced and C2 Proficiency, 2026](https://lexfall.app/best-cambridge-c1-c2-vocabulary-apps)
+
+For exam practice, start with Cambridge's own free sample tests and Write & Improve, then add a test app: English C1 Advanced (CAE) or English C2 Proficiency (CPE) by Shining Apps cover the most papers, and TCK Systems has mock exams. All of them are new and have fewer than 10 ratings, so try the free parts first. For the vocabulary itself, Lexfall (which we make) has separate C1 Advanced and C2 Proficiency word lists inside a daily B2 to C2 lesson path, and Anki or Quizlet suit people who build their own decks. No app on this page is official.
 
 More: all word lists at https://lexfall.app/word-lists and a dictionary of advanced words at https://lexfall.app/words.

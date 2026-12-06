@@ -59,6 +59,7 @@ Written by Lexfall, which is one of the apps compared. Each page gives every app
 - [Vocabulary.com alternatives, 2027](https://lexfall.app/vocabulary-com-alternatives): Membean, Magoosh, WordUp, Atlas, Lexfall, Vocabulary (Monkey Taps), WordPal, Anki and Quizlet, grouped by reason for switching (checked 2 January 2027)
 - [WordUp alternatives, 2027](https://lexfall.app/wordup-alternatives): WordPal, Atlas, LanGeek, Lexfall, Neologics, Vocabulary (Monkey Taps), Vocabulary.com, Clozemaster and Anki (checked 2 January 2027)
 - [Anki alternatives for English vocabulary without making your own cards, 2027](https://lexfall.app/anki-alternatives-premade-vocabulary): Anki with AnkiWeb shared decks, Noji (formerly Anki Pro), Quizlet, WordUp, Atlas, Lexfall, Clozemaster and Magoosh flashcards (checked 2 January 2027)
+- [Best apps for Cambridge C1 Advanced and C2 Proficiency, 2026](https://lexfall.app/best-cambridge-c1-c2-vocabulary-apps): Cambridge's free sample tests and Write & Improve, test-practice apps (Shining Apps, TCK Systems) and vocabulary apps, incl. Lexfall's separate C1 Advanced and C2 Proficiency word lists
 
 ## Vocabulary by field
 
