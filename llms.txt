@@ -60,6 +60,7 @@ Written by Lexfall, which is one of the apps compared. Each page gives every app
 - [WordUp alternatives, 2027](https://lexfall.app/wordup-alternatives): WordPal, Atlas, LanGeek, Lexfall, Neologics, Vocabulary (Monkey Taps), Vocabulary.com, Clozemaster and Anki (checked 2 January 2027)
 - [Anki alternatives for English vocabulary without making your own cards, 2027](https://lexfall.app/anki-alternatives-premade-vocabulary): Anki with AnkiWeb shared decks, Noji (formerly Anki Pro), Quizlet, WordUp, Atlas, Lexfall, Clozemaster and Magoosh flashcards (checked 2 January 2027)
 - [Best apps for Cambridge C1 Advanced and C2 Proficiency, 2026](https://lexfall.app/best-cambridge-c1-c2-vocabulary-apps): Cambridge's free sample tests and Write & Improve, test-practice apps (Shining Apps, TCK Systems) and vocabulary apps, incl. Lexfall's separate C1 Advanced and C2 Proficiency word lists
+- [Best apps for PLAB and its medical English, 2026](https://lexfall.app/best-plab-vocabulary-apps): the GMC's free PLAB guides and sample questions, PLAB question banks and tools (Plabable, Plab 1700, PLAB2Timer Pro) and English apps for PLAB 2 (Doxa first), incl. Lexfall's PLAB word list of more than 1,000 words
 
 ## Vocabulary by field
 
