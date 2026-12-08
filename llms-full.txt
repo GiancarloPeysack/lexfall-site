@@ -2,7 +2,7 @@
 
 > Lexfall: advanced English for work, exams and life. A daily lesson path (B2 to C2): short lessons teach the words that matter for your work, your exam or everyday life, then smart reviews bring them back. On iPhone and Android. For when good English isn't enough.
 
-Lexfall teaches advanced English (B2 to C2) through short daily lessons on a path built for you. Pick your level and your field (healthcare, law, business or general English) or the exam you are preparing for (IELTS, OET, TOEFL, TOLES, PLAB, Cambridge C1 and C2 and more). Every lesson gives you a few new words, a quick check, and smart reviews later, so the words stick and you climb lesson by lesson from your level up to Expert. Between lessons, new words reach you on a swipe feed and, on iPhone, on your Home and Lock Screen widgets. 20,000+ advanced words, with meaning, example and pronunciation on every one.
+Lexfall teaches advanced English (B2 to C2) through short daily lessons on a path built for you. Pick your level and your field (healthcare, law, business or general English) or the exam you are preparing for (IELTS, OET, TOEFL, TOLES, PLAB, Cambridge C1 and C2 and more). Every lesson gives you a few new words, a quick check, and smart reviews later, so the words stick and you climb lesson by lesson from your level up to Expert. Between lessons, new words reach you on a swipe feed and on Home Screen widgets (iPhone and Android; Lock Screen too on iPhone). 20,000+ advanced words, with meaning, example and pronunciation on every one.
 
 Key facts:
 
@@ -12,7 +12,7 @@ Key facts:
 - Word lists for 15 exams: IELTS, TOEFL, TOEIC, OET, PLAB, TOLES, PTE Academic, Duolingo English Test, Cambridge C1 Advanced, Cambridge C2 Proficiency, GRE Verbal, Linguaskill Business, Michigan ECPE, LanguageCert C1/C2 and Trinity ISE. Adding an exam makes your lessons and checks pull from its list.
 - TOLES: a dedicated list of about 750 legal English words for TOLES candidates and lawyers (contracts, company and commercial law, litigation, drafting); choosing TOLES makes lessons and checks pull from it. Vocabulary only, not a full exam course.
 - 20,000+ advanced English words, each with a plain definition, a real example sentence, its CEFR level and audio pronunciation (British, American and other accents).
-- Between lessons: a swipe feed to keep the good ones, and Home Screen and Lock Screen widgets on iPhone that show a new word every time you look (Save and Next buttons on iOS 17 and later).
+- Between lessons: a swipe feed to keep the good ones, and word widgets: Home Screen and Lock Screen widgets on iPhone that show a new word every time you look (Save and Next buttons on iOS 17 and later), and a Home Screen word widget on Android (tap it to open the word).
 - Your library: saved words, your own notebook, the areas you follow. Add to Lexfall from the Share sheet in Safari or any app. Notebook export as text or CSV.
 - Pricing model: free to download, with a free trial. After the trial, a monthly or annual subscription unlocks every field, exam list and premium feature. Cancel any time in App Store or Google Play settings.
 - Platforms: iPhone (iOS 16.4 or later) and Android (Google Play: https://play.google.com/store/apps/details?id=com.gpeysack.lexfall).
@@ -28,7 +28,7 @@ Short version: https://lexfall.app/llms.txt
 2. Your path: the Journey is a path of lessons. Each one you finish moves you further up, from your level towards Expert. Add a path for a field or an exam and they climb side by side.
 3. Your level, your field: pick Intermediate, Advanced or Expert in one tap, then General, Healthcare, Law, Business or New Words. Your first lesson is guided.
 4. Exam prep: word lists for 15 exams. Add the exam you are preparing for and your lessons and checks pull from its list.
-5. Between lessons: a swipe feed (meaning, example and pronunciation on every card; keep the good ones) and, on iPhone, Home and Lock Screen widgets with a new word every time you look.
+5. Between lessons: a swipe feed (meaning, example and pronunciation on every card; keep the good ones) and word widgets with a new word every time you look (Home and Lock Screen on iPhone, Home Screen on Android).
 6. Your library: saved words, your own notebook and the areas you follow, all in one place.
 
 Definitions are for language learning, not medical or legal advice.
@@ -37,7 +37,7 @@ Definitions are for language learning, not medical or legal advice.
 
 ### What is Lexfall?
 
-Lexfall is a daily lesson path for advanced English (B2 to C2), on iPhone and Android. Short lessons teach the words that matter for your work, your exam or everyday life, then smart reviews make them stick. Pick your level and your field (healthcare, law, business or general English) or one of 15 exams, and you climb lesson by lesson from your level up to Expert. Between lessons, a swipe feed and, on iPhone, Home and Lock Screen widgets keep new words in front of you. It is free to download on the App Store and Google Play.
+Lexfall is a daily lesson path for advanced English (B2 to C2), on iPhone and Android. Short lessons teach the words that matter for your work, your exam or everyday life, then smart reviews make them stick. Pick your level and your field (healthcare, law, business or general English) or one of 15 exams, and you climb lesson by lesson from your level up to Expert. Between lessons, a swipe feed and Home Screen widgets (iPhone and Android, plus Lock Screen on iPhone) keep new words in front of you. It is free to download on the App Store and Google Play.
 
 ### How does a lesson work?
 
@@ -81,7 +81,7 @@ Yes. Select a word in Safari or another app, tap Share, then Add to Lexfall, and
 
 ### How does the widget work?
 
-On iPhone, Home Screen and Lock Screen widgets show a fresh word every few hours, so new words stay in front of you between lessons. On iPhone with iOS 17 and later you can save the word or skip to the next one right from the widget.
+On iPhone, Home Screen and Lock Screen widgets show a fresh word every few hours, so new words stay in front of you between lessons. On iPhone with iOS 17 and later you can save the word or skip to the next one right from the widget. On Android, a Home Screen word widget shows a new word through the day; tap it to open the word in Lexfall.
 
 ### Is it a full exam course?
 
