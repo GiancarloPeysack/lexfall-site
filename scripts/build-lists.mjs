@@ -40,8 +40,10 @@ function pick(list) {
   const tp = new Set((topics || []).map(([f, t]) => f + '|' + t));
   const levels = list.allowB2 ? ['C2', 'C1', 'B2'] : ['C2', 'C1'];
   const seen = new Set();
+  let appSize = 0; // the list as the app has it (before the page's display filters below)
   const pool = corpus.filter((w) => {
     const inPool = (w.exams || []).some((t) => ex.has(t)) || tp.has(w.field + '|' + w.topic);
+    if (inPool && levels.includes(w.level)) appSize++;
     if (!inPool || !levels.includes(w.level) || !w.def || !w.ex) return false;
     if (w.word.length > 32 || w.ex.length > 190 || /—/.test(w.def + w.ex)) return false;
     const s = slugify(w.word);
@@ -58,7 +60,7 @@ function pick(list) {
   const chosen = pool.sort((a, b) => score(a) - score(b)).slice(0, PER_PAGE);
   const missing = [...named].filter((n) => !chosen.some((w) => slugify(w.word) === n));
   if (missing.length) console.warn(`  ${list.slug}: intro names words not in its list: ${missing.join(', ')}`);
-  return { chosen, poolSize: pool.length };
+  return { chosen, poolSize: appSize };
 }
 
 function groups(list, words) {
