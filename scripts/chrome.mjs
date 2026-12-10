@@ -69,7 +69,7 @@ export const FOOT = () => `<footer class="site-foot">
     <div class="wrap foot-grid">
       <div class="foot-brand">
         <a href="/" class="wordmark" aria-label="Lexfall home"><img class="mark" src="/brand/icon-64.png?v=38" alt="" width="32" height="32" loading="lazy"><span>Lexfall</span></a>
-        <p>Advanced English for work, exams and life. Short daily lessons on a path built for your goal, from your level up to Expert.</p>
+        <p>Vocabulary for exams, work and lovers of rare words. Short daily lessons on a path built for your goal, from your level up to Expert.</p>
         ${badges('web_foot')}
       </div>
       <nav class="foot-col" aria-label="Learn"><b>Learn</b><a href="/word-lists">Word lists</a><a href="/words">Dictionary</a><a href="/blog">Blog</a><a href="/#how">How it works</a><a href="${PLAY.live ? PLAY.url : PLAY.waitlist}">Android app</a></nav>
