@@ -159,6 +159,10 @@ header.nav .wrap.nav-inner{max-width:calc(var(--maxw) - 2*var(--gut));margin:0 v
 .foot-col a:hover{opacity:1;text-decoration:underline;text-underline-offset:3px}
 .foot-copy{color:var(--forest-muted);font-size:12.5px;margin-top:28px;line-height:1.5}
 .site-foot .badge{background:#0E0C09;color:#F4F0E8}
+.foot-social{display:flex;gap:6px;margin-top:18px;margin-left:-10px}
+.foot-social a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--forest-text);opacity:.85;transition:opacity .2s,background-color .2s}
+.foot-social a:hover,.foot-social a:focus-visible{opacity:1;background:rgba(255,255,255,.08)}
+.foot-social svg{width:22px;height:22px}
 
 /* ---------------------------------------------------------------- section rhythm */
 .section{padding:72px 0;position:relative}

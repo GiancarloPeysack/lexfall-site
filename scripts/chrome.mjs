@@ -2,7 +2,7 @@
 // One source of truth. Used by build-words.mjs, build-lists.mjs and apply-chrome.mjs (hand-written pages).
 // Change it here, then run:  node scripts/apply-chrome.mjs && node scripts/build-lists.mjs && node scripts/build-words.mjs
 
-export const CSS_VERSION = 46;
+export const CSS_VERSION = 47;
 export const APP_ID = '6786614029';
 export const PT = '128225052'; // App Store provider token: every store link must carry it (attribution)
 export const STORE = (ct) => `https://apps.apple.com/app/id${APP_ID}?pt=${PT}&ct=${ct}`;
@@ -63,6 +63,15 @@ export const NAV = (ct) => `<a class="skip" href="#main">Skip to content</a>
   </div>
 </header>`;
 
+// Lexfall's own social accounts (footer icon row + Organization sameAs on the home page)
+export const SOCIAL = [
+  ['https://www.instagram.com/lexfall.app/', 'Instagram', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>'],
+  ['https://www.tiktok.com/@lexfall.app', 'TikTok', '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5 2.6 2.6 0 0 1-2.6-2.6 2.6 2.6 0 0 1 3.36-2.48V9.66a5.7 5.7 0 0 0-.76-.05 5.69 5.69 0 0 0-5.69 5.69A5.69 5.69 0 0 0 9.86 21a5.69 5.69 0 0 0 5.68-5.69V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg>'],
+  ['https://www.facebook.com/profile.php?id=61593593323672', 'Facebook', '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.53l.38-2.94H13.5V8.69c0-.85.24-1.43 1.46-1.43h1.55V4.63A20.6 20.6 0 0 0 14.25 4.5c-2.25 0-3.79 1.37-3.79 3.89v2.17H7.92v2.94h2.54V21h3.04z"/></svg>'],
+  ['https://www.linkedin.com/company/146957795/', 'LinkedIn', '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.94 8.5H3.56V20h3.38V8.5zM5.25 3.5a1.96 1.96 0 1 0 0 3.92 1.96 1.96 0 0 0 0-3.92zM20.44 13.4c0-3.1-1.66-4.54-3.87-4.54a3.34 3.34 0 0 0-3.02 1.66V8.5h-3.38V20h3.38v-5.69c0-1.5.28-2.95 2.14-2.95 1.83 0 1.86 1.71 1.86 3.05V20h3.39l-.5-6.6z"/></svg>'],
+];
+const socialRow = () => `<nav class="foot-social" aria-label="Lexfall on social media">${SOCIAL.map(([h, t, ic]) => `<a href="${h}" target="_blank" rel="noopener" aria-label="Lexfall on ${t}" title="${t}">${ic}</a>`).join('')}</nav>`;
+
 export const FOOT = () => `<footer class="site-foot">
   <div class="ridge" aria-hidden="true"><picture><source type="image/avif" srcset="/art/ridge-1280.avif 1280w, /art/ridge-2880.avif 2880w" sizes="100vw"><img src="/art/ridge-1280.webp" srcset="/art/ridge-1280.webp 1280w, /art/ridge-2880.webp 2880w" sizes="100vw" alt="" width="1280" height="172" loading="lazy" decoding="async"></picture></div>
   <div class="foot-body">
@@ -71,6 +80,7 @@ export const FOOT = () => `<footer class="site-foot">
         <a href="/" class="wordmark" aria-label="Lexfall home"><img class="mark" src="/brand/icon-64.png?v=38" alt="" width="32" height="32" loading="lazy"><span>Lexfall</span></a>
         <p>Short daily lessons for advanced English. A path built for your field or exam, from your level up to Expert.</p>
         ${badges('web_foot')}
+        ${socialRow()}
       </div>
       <nav class="foot-col" aria-label="Learn"><b>Learn</b><a href="/word-lists">Word lists</a><a href="/words">Dictionary</a><a href="/blog">Blog</a><a href="/#how">How it works</a><a href="${PLAY.live ? PLAY.url : PLAY.waitlist}">Android app</a></nav>
       <nav class="foot-col" aria-label="Work with us"><b>Work with us</b><a href="/creators">Creators</a><a href="/partners">Partners</a><a href="/support">Support</a></nav>
