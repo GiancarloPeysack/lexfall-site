@@ -953,3 +953,37 @@ header.nav .wrap.nav-inner{max-width:calc(var(--maxw) - 2*var(--gut));margin:0 v
 .widget-stage{width:min(220px,62vw);aspect-ratio:220/464;display:flex;align-items:center;justify-content:center}
 .widget-tile{width:122%;max-width:none;height:auto;border-radius:30px;box-shadow:0 30px 60px -24px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06);transform:rotate(-2deg)}
 @media(max-width:759px){.widget-tile{width:112%}}
+
+/* v48 (2026-12-30) plainer pass, after the "AI-made site" tells (slopstraps CSS, anthropics frontend-design):
+   solid surfaces instead of glass on content, two radii (8px cards, 999px buttons only), no all-caps eyebrows
+   on the homepage, no fade-up on every block, no per-word headline animation, left-aligned section heads,
+   goal links as plain text, one static facts line instead of count-up numbers and a ticker. */
+:root{--r-card:8px;--r-hero:10px;--r-ctl:8px}
+.glass{background:var(--surface);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid var(--line);border-radius:var(--r-card)}
+.glass::before{display:none}
+.panel,.closer-band,.closer,.field-reveal,.field-opt,.qr,.wcard,.pn-plate,.pn-plate img,.faq details{border-radius:var(--r-card)}
+.wcard-icon{border-radius:6px}
+.rv .rise:not(.in):not(.hero .rise),.rise{opacity:1;transform:none;transition:none}
+.hero .rise,.hw .w{animation:none}
+.pn-eyebrow{display:none}
+.section-head.center{margin:0;text-align:left}
+.hero-kicker{display:block;font-size:15px;color:var(--muted);margin-bottom:10px}
+.hero-kicker[hidden]{display:none}
+@media(max-width:899px){.ed-hero .hero-copy,.ed-hero .sub,.ed-hero .trust{text-align:left}.ed-hero h1{text-align:left}.goal{justify-content:flex-start}}
+.goal{gap:4px 14px}
+.goal-q{font-style:normal}
+.goal-chip{border:0;padding:0;border-radius:0;background:none;text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:4px;transform:none}
+.goal-chip:hover{transform:none;text-decoration-color:currentColor}
+.facts-line{max-width:780px;margin:40px 0 0;color:var(--muted);font-size:17px;line-height:1.6}
+.facts-line a{color:var(--text)}
+.sticky-get{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s var(--spring)}
+.sticky-get.on{transform:none}
+.sticky-get .btn{width:100%;min-height:48px;border-radius:999px}
+@media(min-width:900px){.sticky-get{display:none}}
+@media(prefers-reduced-motion:reduce){.sticky-get{transition:none}}
+.ed-hero .hero-copy{text-align:left;margin:0;max-width:640px}
+.ed-hero .sub{margin-left:0;margin-right:0}
+.ed-hero .cta-row,.ed-hero .cta-row .badges{justify-content:flex-start}
+.goal-q{flex-basis:auto}
+.field-opt[aria-pressed="true"]{box-shadow:none;outline:1px solid var(--line2)}
+.ed-hero-art picture,.ed-hero-art img,.pn-art picture,.pn-art img{border-radius:var(--r-card)}
