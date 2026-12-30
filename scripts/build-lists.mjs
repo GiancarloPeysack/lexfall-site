@@ -131,8 +131,8 @@ function summary(list, chosen) {
 }
 const plate = (scene, alt) => `    <figure class="post-plate"><picture><source type="image/avif" srcset="/art/${scene}-600.avif?v=34 600w, /art/${scene}-1200.avif?v=34 1200w" sizes="(min-width:1100px) 1040px, 92vw"><img src="/art/${scene}-600.webp?v=34" srcset="/art/${scene}-600.webp?v=34 600w, /art/${scene}-1200.webp?v=34 1200w" sizes="(min-width:1100px) 1040px, 92vw" width="1344" height="1056" alt="${alt}" decoding="async"></picture>${CAPS[scene]}</figure>`;
 const CAPS = {
-  'scene-exams': '<figcaption><i>Fig. 01</i> Exam prep: a few words a day, reviewed until they stay.</figcaption>',
-  'scene-fields': '<figcaption><i>Fig. 01</i> Your field: the words your work runs on.</figcaption>',
+  'scene-exams': '',
+  'scene-fields': '',
 };
 const PLATES = {
   exam: ['scene-exams', 'A man studies at a desk in a quiet room under an arched window.'],
@@ -159,7 +159,7 @@ for (const list of LISTS) {
       crumbs([['Word lists', `${SITE}/word-lists`], [list.h1.split(':')[0], url]]),
     ],
   };
-  const sections = groups(list, chosen).map(([g, ws]) => `      <h3>${esc(g)}</h3>\n` + ws.map((w) => {
+  const sections = groups(list, chosen).map(([g, ws]) => `      <h3 id="g-${g.toLowerCase().replace(/[^a-z0-9]+/g,'-')}">${esc(g)}</h3>\n` + ws.map((w) => {
     const s = slugify(w.word);
     const word = wordPages.has(s) ? `<a class="word" href="/words/${s}">${esc(w.word)}</a>` : `<span class="word">${esc(w.word)}</span>`;
     return `      <div class="term">
@@ -169,13 +169,14 @@ for (const list of LISTS) {
       </div>`;
   }).join('\n')).join('\n');
 
-  const fam = (l) => (l.pool ? (l.pool.exams ? 'exam' : 'topic') : 'post');
+  const TRACK = {"toefl-vocabulary-list": "academic", "toeic-vocabulary-list": "business", "plab-vocabulary": "medical", "toles-legal-english-vocabulary": "legal", "cambridge-c1-advanced-vocabulary": "academic", "cambridge-c2-proficiency-vocabulary": "academic", "pte-academic-vocabulary": "academic", "duolingo-english-test-vocabulary": "academic", "linguaskill-business-vocabulary": "business", "michigan-ecpe-vocabulary": "academic", "nursing-english-vocabulary": "medical", "pharmacology-vocabulary": "medical", "oet-letter-writing-vocabulary": "medical", "dental-english-vocabulary": "medical", "contract-law-vocabulary": "legal", "criminal-law-vocabulary": "legal", "finance-vocabulary": "business", "accounting-vocabulary": "business", "negotiation-vocabulary": "business", "ielts-academic-vocabulary": "academic", "medical-english-vocabulary-oet": "medical", "gre-vocabulary-words": "academic", "usmle-english-for-imgs": "medical", "business-english-vocabulary": "business", "legal-english-for-lawyers": "legal"};
+  const fam = (l) => TRACK[l.slug] || 'other';
   const related = [...LISTS.filter((l) => l !== list).map((l) => ({ slug: l.slug, name: l.h1.split(':')[0], f: fam(l) })), ...EXISTING.map((e) => ({ ...e, f: 'post' }))]
     .sort((a, b) => ((a.f === fam(list)) === (b.f === fam(list)) ? hash(list.slug + a.slug) - hash(list.slug + b.slug) : (a.f === fam(list) ? -1 : 1))).slice(0, 5);
 
   const html = head({ title: list.title, desc: list.desc, url, jsonld }) + navWith(list.ct) + `
 
-<main id="main">
+<main id="main" data-nav="/word-lists">
   <article class="wrap post">
     <span class="eyebrow">${esc(list.eyebrow)}</span>
     <h1>${esc(list.h1)}</h1>
@@ -187,6 +188,7 @@ ${plate(...PLATES[list.pool.exams ? 'exam' : 'field'])}
 ${list.intro.map((p) => `    <p>${p}</p>`).join('\n\n')}
 
     <h2>${chosen.length} words to know</h2>
+    <div class="wl-tools"><nav class="wl-jump" aria-label="Groups">${groups(list, chosen).map(([g, ws]) => `<a href="#g-${g.toLowerCase().replace(/[^a-z0-9]+/g,'-')}">${esc(g)} <span>${ws.length}</span></a>`).join('')}</nav><button type="button" class="wl-test" aria-pressed="false" hidden>Test yourself</button></div>
     <div class="wordlist">
 ${sections}
     </div>
@@ -218,7 +220,7 @@ const hub = head({ title: 'English Vocabulary Word Lists for Exams and Work', de
   jsonld: { '@context': 'https://schema.org', '@graph': [{ '@type': 'CollectionPage', name: 'English Vocabulary Word Lists', description: hubDesc, url: hubUrl, publisher: org }, crumbs([['Word lists', hubUrl]])] } })
   + navWith('web_lists') + `
 
-<main id="main">
+<main id="main" data-nav="/word-lists">
   <article class="wrap post">
     <picture><source type="image/avif" srcset="/art/obj-lists-240.avif 1x, /art/obj-lists-480.avif 2x"><img class="post-spot" src="/art/obj-lists-240.webp" srcset="/art/obj-lists-240.webp 1x, /art/obj-lists-480.webp 2x" width="130" height="114" alt="" decoding="async"></picture>
     <span class="eyebrow">Word lists</span>
@@ -235,7 +237,7 @@ ${hubItems('exam').map((i) => `      <li><a href="/${i.slug}">${esc(i.name)}</a>
 ${hubItems('topic').map((i) => `      <li><a href="/${i.slug}">${esc(i.name)}</a><p>${esc(i.blurb)}</p></li>`).join('\n')}
     </ul>
 
-    <p>Looking for one word? Browse the <a href="/words">Lexfall dictionary</a>.</p>
+    <p class="hub-foot">Looking for one word? Browse the <a href="/words">Lexfall dictionary</a>.</p>
 
 ${cta('Learn these words a few a day, with reviews timed for when you would forget them.', 'web_lists')}
   </article>

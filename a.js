@@ -1,5 +1,9 @@
+/* word lists: hide meanings and examples, tap a word to check yourself */
+document.addEventListener('DOMContentLoaded',function(){var b=document.querySelector('.wl-test'),wl=document.querySelector('.wordlist');if(!b||!wl)return;b.hidden=false;
+b.addEventListener('click',function(){var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));b.textContent=on?'Show all meanings':'Test yourself';wl.classList.toggle('testing',on);wl.querySelectorAll('.term.open').forEach(function(t){t.classList.remove('open');});});
+wl.addEventListener('click',function(e){if(!wl.classList.contains('testing'))return;var t=e.target.closest('.term');if(!t||e.target.closest('a'))return;t.classList.toggle('open');});});
 /* mark the current page in the nav (no inline script, so the CSP stays as is) */
-(function(){var p=location.pathname.replace(/\.html$/,'').replace(/\/$/,'')||'/';document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('.nav-links a,.menu-panel a').forEach(function(a){var h=(a.getAttribute('href')||'').replace(/\/$/,'');if(h&&h.charAt(0)==='/'&&h!=='/'&&(p===h||p.indexOf(h+'/')===0))a.setAttribute('aria-current','page');});});})();
+(function(){var dn=document.querySelector('[data-nav]'); var p=(dn&&dn.getAttribute('data-nav'))||location.pathname.replace(/\.html$/,'').replace(/\/$/,'')||'/';document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('.nav-links a,.menu-panel a').forEach(function(a){var h=(a.getAttribute('href')||'').replace(/\/$/,'');if(h&&h.charAt(0)==='/'&&h!=='/'&&(p===h||p.indexOf(h+'/')===0))a.setAttribute('aria-current','page');});});})();
 // Cookieless site analytics: page views + store-button clicks to PostHog (same project as the app).
 // No cookies, no localStorage, no person profiles. The id lives in sessionStorage and dies with the tab.
 // Only runs on the live host, so previews and local files never send events.
@@ -48,6 +52,7 @@
     return p;
   }
 
+  window.lxTrack = function (e, p) { try { send(e, p || {}); } catch (_) {} };
   function send(event, extra) {
     var props = base();
     for (var k in extra) props[k] = extra[k];

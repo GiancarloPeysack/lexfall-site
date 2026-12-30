@@ -1112,3 +1112,78 @@ p,li{line-height:1.55}
 @media(max-width:599px){.cta .badges{display:grid;grid-template-columns:1fr 1fr}.cta .badge{width:100%;justify-content:center}}
 @media(max-width:599px){.post p,.post li{line-height:1.6}}
 @media(min-width:900px){.list-cards,.wl-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}}
+/* round 4 (critique round 3) */
+.field-reveal-words{min-height:0}#fieldRevealWords{min-height:330px}
+@keyframes plateIn{from{opacity:1}to{opacity:1}}
+.panel .pn-plate,.pn-plate{animation:none!important;clip-path:none!important;opacity:1!important;transform:none!important}
+.ed-hero-art .pn-plate img,.ed-hero-art .pn-plate{border-radius:var(--r-card)}
+@media(max-width:899px){.goal-q{text-align:left;margin-bottom:-4px}}
+.ed-hero{padding-bottom:40px}
+#exams.panel{overflow:visible}
+#exams .pn-phone.phone{box-shadow:0 24px 48px -28px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.06)}
+@media(max-width:899px){#exams .pn-phone.phone{width:44%;margin-top:34%}#lessons .pn-phone.phone{width:44%}}
+:root{--sec:96px}@media(max-width:899px){:root{--sec:64px}}
+.tryone{padding:var(--sec) 0 0}
+#how{padding-top:0!important;padding-bottom:0}
+#how .panels{margin-top:var(--sec)}
+#faq{padding-top:var(--sec)!important;padding-bottom:0}
+.closer-band{margin-top:calc(var(--sec) + 40px)}
+@media(max-width:899px){.trio-phone.phone{width:min(260px,74%)!important}.widget-stage{aspect-ratio:auto!important;width:100%;justify-content:flex-start}.trio{gap:56px!important}}
+.trio-panel .pn-sub{max-width:58ch}
+.chips-rest{padding:6px 4px;color:var(--muted);font-size:15px;align-self:center;list-style:none}
+@media(max-width:899px){#fieldCta{width:100%}}
+.p-cream .field-reveal{background:transparent!important;border:0!important;padding:8px 0 0!important}
+.faq .faq-more>summary{padding:20px 0}
+/* flat gold leaf as the full stop and the closer mark */
+.leaf-stop{background-image:url(/art/obj-leaf-240.webp);filter:var(--art-filter);width:.36em;height:.47em;vertical-align:-.02em;margin-left:.05em}
+.closer .leaf-mark{width:64px;height:auto;margin:-88px auto 12px;display:block;filter:var(--art-filter)}
+/* dark mode: plates sit in the page instead of glowing */
+@media(prefers-color-scheme:dark){.pn-plate img,.ed-hero-art img{filter:brightness(.76) sepia(.1) saturate(.9)}.site-foot .ridge img{filter:brightness(.7) saturate(.8)}}
+/* facts row */
+.facts-row{display:grid;grid-template-columns:repeat(3,1fr);margin:48px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts-row>div{padding:22px 24px 22px 0}
+.facts-row>div+div{border-left:1px solid var(--line);padding-left:24px}
+.facts-row dt{font-family:var(--serif);font-size:40px;line-height:1;font-variant-numeric:tabular-nums lining-nums;color:var(--text)}
+.facts-row dd{margin:10px 0 0;color:var(--muted);font-size:14px;line-height:1.5;max-width:30ch}
+.facts-row a{color:var(--text);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line2)}
+@media(max-width:699px){.facts-row{grid-template-columns:1fr}.facts-row>div+div{border-left:0;border-top:1px solid var(--line);padding-left:0}}
+/* mini lesson */
+.try-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.try-bar{display:flex;gap:4px;width:120px}
+.try-bar i{flex:1;height:2px;background:var(--line2)}
+.try-bar i.on{background:var(--text)}
+.try-fb{min-height:7em}
+.try-fb p{margin:0;max-width:60ch}
+.try-next{margin-top:14px;font:inherit;font-weight:600;font-size:15px;min-height:44px;padding:10px 20px;border-radius:8px;border:0;background:var(--text);color:var(--bg);cursor:pointer}
+.try-next:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+.try-fb .badges{margin-top:16px}
+/* rare-word specimen */
+.specimen{margin:0;width:100%;padding:36px 32px;border-radius:var(--r-card);background:color-mix(in srgb,var(--pt) 7%,var(--pbg));text-align:center;color:var(--pt)}
+.sp-word{font-family:var(--serif);font-size:clamp(44px,6vw,64px);line-height:1.05;margin:0;letter-spacing:-.5px}
+.sp-meta{margin:10px 0 0;color:var(--pm);font-size:15px}
+.sp-ipa{font-family:var(--ipa,var(--serif))}
+.sp-pos{font-style:italic;margin-left:6px}
+.sp-def{font-size:18px;line-height:1.5;margin:18px auto 0;max-width:30ch}
+.sp-ex{font-family:var(--serif);font-style:italic;color:var(--pm);margin:12px auto 0;max-width:34ch;line-height:1.5}
+.sp-next{margin-top:22px;font:inherit;font-size:15px;background:none;border:0;color:var(--pt);text-decoration:underline;text-underline-offset:4px;cursor:pointer;min-height:44px}
+/* round 4 inner pages */
+.cta .badge small{display:inline;font-size:10.5px;margin:0;color:inherit;opacity:.75}
+.badge small,.badge b{white-space:nowrap}
+@media(max-width:599px){.cta .badge{padding:9px 10px;gap:8px}}
+.cta small,.cta-note{text-wrap:balance}
+.qr span{max-width:24ch}
+@media(prefers-color-scheme:dark){:root{--forest:#344036}.post-plate img{filter:brightness(.82) saturate(.9)}}
+.hub-list a{line-height:1.2}
+.hub-foot{margin-top:40px;color:var(--muted);font-size:16px}
+.post-plate figcaption{text-wrap:balance}
+@media(max-width:599px){.wordlist h3{margin-top:32px;padding-top:20px}.foot-col[aria-label="Learn"]{grid-row:span 2}}
+/* list tools: group jump bar + test yourself */
+.wl-tools{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between;margin:18px 0 4px;position:sticky;top:76px;z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}
+.wl-jump{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.wl-jump a{flex:none;padding:6px 12px;border-radius:6px;box-shadow:inset 0 0 0 1px var(--line2);color:var(--text);text-decoration:none;font-size:14px;white-space:nowrap}
+.wl-jump a span{color:var(--muted);margin-left:4px}
+.wl-test{font:inherit;font-weight:600;font-size:14px;min-height:40px;padding:8px 16px;border-radius:8px;border:0;background:var(--text);color:var(--bg);cursor:pointer}
+.wordlist h3{scroll-margin-top:150px}
+.wordlist.testing .term{cursor:pointer}
+.wordlist.testing .term:not(.open) .wdef,.wordlist.testing .term:not(.open) .wex{visibility:hidden;height:0;margin:0!important;overflow:hidden}
+.wordlist.testing .term:not(.open) .word-line::after{content:"Tap to see the meaning";display:block;font-size:13px;color:var(--muted);margin-top:4px;font-family:var(--sans)}

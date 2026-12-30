@@ -82,7 +82,7 @@ export const FOOT = () => `<footer class="site-foot">
         ${badges('web_foot')}
         ${socialRow()}
       </div>
-      <nav class="foot-col" aria-label="Learn"><b>Learn</b><a href="/word-lists">Word lists</a><a href="/words">Dictionary</a><a href="/blog">Blog</a><a href="/#how">How it works</a><a href="${PLAY.live ? PLAY.url : PLAY.waitlist}">Android app</a></nav>
+      <nav class="foot-col" aria-label="Learn"><b>Learn</b><a href="/word-lists">Word lists</a><a href="/words">Dictionary</a><a href="/blog">Blog</a><a href="/#how">How it works</a></nav>
       <nav class="foot-col" aria-label="Work with us"><b>Work with us</b><a href="/creators">Creators</a><a href="/partners">Partners</a><a href="/support">Support</a></nav>
       <nav class="foot-col" aria-label="Legal"><b>Legal</b><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav>
     </div>
