@@ -40,10 +40,10 @@ export const LISTS = [
     slug: 'plab-vocabulary', eyebrow: 'PLAB', ct: 'web_lp_plab',
     title: 'PLAB Vocabulary: Clinical English for UK Practice',
     h1: 'PLAB Vocabulary: Clinical English for UK Practice',
-    desc: 'Clinical vocabulary for PLAB 1 and PLAB 2: the conditions, signs, procedures and patient-facing phrases of UK medical practice, each with an example.',
+    desc: 'Clinical vocabulary for PLAB 1 and PLAB 2: the conditions, signs, procedures and patient-facing phrases of UK medical practice, each with an example.',
     lede: 'PLAB checks that you can practise safely in the UK. Much of that is clinical knowledge you already have, expressed in the vocabulary of UK practice.',
     intro: [
-      'PLAB is the test the General Medical Council uses for many international medical graduates. PLAB 1 is a written paper of clinical scenarios, and PLAB 2 is a practical exam with simulated patients. Neither is an English test, but both are written and spoken in the language of UK medicine, from <em>centile</em> charts to <em>safety-netting</em> advice.',
+      'PLAB is the test the General Medical Council uses for many international medical graduates. PLAB 1 is a written paper of clinical scenarios, and PLAB 2 is a practical exam with simulated patients. Neither is an English test, but both are written and spoken in the language of UK medicine, from <em>centile</em> charts to <em>safety-netting</em> advice.',
       'The words below are clinical terms and phrases a UK doctor uses daily: signs and conditions you will read in a stem, procedures you may need to explain, and the plain-language phrases that make a consultation work. Each comes with an example sentence written the way a clinician would say it.',
     ],
     pool: { exams: ['PLAB'] }, group: 'topic', allowB2: true,
