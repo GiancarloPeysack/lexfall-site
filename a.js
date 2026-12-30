@@ -1,3 +1,5 @@
+/* mark the current page in the nav (no inline script, so the CSP stays as is) */
+(function(){var p=location.pathname.replace(/\.html$/,'').replace(/\/$/,'')||'/';document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('.nav-links a,.menu-panel a').forEach(function(a){var h=(a.getAttribute('href')||'').replace(/\/$/,'');if(h&&h.charAt(0)==='/'&&h!=='/'&&(p===h||p.indexOf(h+'/')===0))a.setAttribute('aria-current','page');});});})();
 // Cookieless site analytics: page views + store-button clicks to PostHog (same project as the app).
 // No cookies, no localStorage, no person profiles. The id lives in sessionStorage and dies with the tab.
 // Only runs on the live host, so previews and local files never send events.

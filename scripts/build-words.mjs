@@ -160,7 +160,7 @@ function wordPage(e) {
     <h1>${esc(e.word)}</h1>
     <p class="headline-meta">${!multi ? `<span class="pos">${esc(posName(p.pos))}</span>` : ''}${e.ipa ? `<span class="ipa">/${esc(e.ipa)}/</span>` : ''}${e.level ? `<span class="lvl" title="CEFR level: the word's real difficulty, from A1 to C2">${e.level}</span>` : ''}</p>
     ${senses}
-    ${cta(`Learn words like <em>${esc(e.word)}</em> in short daily lessons, with smart reviews that make them stick.`)}
+    ${cta(`Learn words like <em>${esc(e.word)}</em> a few a day, with reviews timed for when you would forget them.`)}
     ${rel}
     ${letterNav(null)}
   </article>

@@ -127,7 +127,7 @@ function summary(list, chosen) {
   const range = lv.length > 2 ? `${lv[0]} to ${lv[lv.length - 1]}` : lv.join(' and ');
   const by = list.group === 'pos' ? 'part of speech' : 'topic';
   const what = list.pool.exams ? `${list.eyebrow} vocabulary` : `${list.eyebrow.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())} vocabulary`;
-  return `<strong>In short:</strong> ${chosen.length} ${what} words at ${range} level, grouped by ${by}. Each has a plain definition, its level and a real example sentence. Learn a few a day and review them over several weeks; reading the list once is not enough.`;
+  return `${chosen.length} ${what} words at ${range} level, grouped by ${by}. Each has a plain definition, its level and a real example sentence. Learn a few a day and review them over several weeks; reading the list once is not enough.`;
 }
 const plate = (scene, alt) => `    <figure class="post-plate"><picture><source type="image/avif" srcset="/art/${scene}-600.avif?v=34 600w, /art/${scene}-1200.avif?v=34 1200w" sizes="(min-width:1100px) 1040px, 92vw"><img src="/art/${scene}-600.webp?v=34" srcset="/art/${scene}-600.webp?v=34 600w, /art/${scene}-1200.webp?v=34 1200w" sizes="(min-width:1100px) 1040px, 92vw" width="1344" height="1056" alt="${alt}" decoding="async"></picture>${CAPS[scene]}</figure>`;
 const CAPS = {
@@ -181,7 +181,6 @@ for (const list of LISTS) {
     <p class="lede">${list.lede}</p>
     <p>${summary(list, chosen)}</p>
     <p class="byline">By the Lexfall team · Updated ${MONTH}</p>
-    <p class="inline-cta"><a href="${STORE(list.ct)}">Get Lexfall on the App Store</a> · Free to download. Subscription after a free trial.</p>
 ${plate(...PLATES[list.pool.exams ? 'exam' : 'field'])}
 
 ${list.intro.map((p) => `    <p>${p}</p>`).join('\n\n')}
@@ -237,7 +236,7 @@ ${hubItems('topic').map((i) => `      <li><a href="/${i.slug}">${esc(i.name)}</a
 
     <p>Looking for one word? Browse the <a href="/words">Lexfall dictionary</a>.</p>
 
-${cta('Learn the words on these lists in short daily lessons, with smart reviews that make them stick.', 'web_lists')}
+${cta('Learn these words a few a day, with reviews timed for when you would forget them.', 'web_lists')}
   </article>
 </main>
 
