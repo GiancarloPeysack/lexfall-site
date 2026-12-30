@@ -170,8 +170,9 @@ for (const list of LISTS) {
   }).join('\n')).join('\n');
 
   const TRACK = {"toefl-vocabulary-list": "academic", "toeic-vocabulary-list": "business", "plab-vocabulary": "medical", "toles-legal-english-vocabulary": "legal", "cambridge-c1-advanced-vocabulary": "academic", "cambridge-c2-proficiency-vocabulary": "academic", "pte-academic-vocabulary": "academic", "duolingo-english-test-vocabulary": "academic", "linguaskill-business-vocabulary": "business", "michigan-ecpe-vocabulary": "academic", "nursing-english-vocabulary": "medical", "pharmacology-vocabulary": "medical", "oet-letter-writing-vocabulary": "medical", "dental-english-vocabulary": "medical", "contract-law-vocabulary": "legal", "criminal-law-vocabulary": "legal", "finance-vocabulary": "business", "accounting-vocabulary": "business", "negotiation-vocabulary": "business", "ielts-academic-vocabulary": "academic", "medical-english-vocabulary-oet": "medical", "gre-vocabulary-words": "academic", "usmle-english-for-imgs": "medical", "business-english-vocabulary": "business", "legal-english-for-lawyers": "legal"};
+  const SHORT = {'ielts-academic-vocabulary':'IELTS Academic','gre-vocabulary-words':'GRE','medical-english-vocabulary-oet':'OET Medical','business-english-vocabulary':'Business English','legal-english-for-lawyers':'Legal English','usmle-english-for-imgs':'USMLE for IMGs'};
   const fam = (l) => TRACK[l.slug] || 'other';
-  const related = [...LISTS.filter((l) => l !== list).map((l) => ({ slug: l.slug, name: l.h1.split(':')[0].replace(/ (Vocabulary )?List with Examples$| Vocabulary( List| Words)?$/,''), f: fam(l) })), ...EXISTING.map((e) => ({ ...e, f: TRACK[e.slug] || 'post' }))]
+  const related = [...LISTS.filter((l) => l !== list).map((l) => ({ slug: l.slug, name: l.h1.split(':')[0].replace(/ \(CAE\)| \(CPE\)/,'').replace(/ (Vocabulary )?List with Examples$| (English )?Vocabulary( List| Words)?( for [A-Za-z]+)?$/,''), f: fam(l) })), ...EXISTING.map((e) => ({ ...e, name: SHORT[e.slug] || e.name, f: TRACK[e.slug] || 'post' }))]
     .sort((a, b) => ((a.f === fam(list)) === (b.f === fam(list)) ? hash(list.slug + a.slug) - hash(list.slug + b.slug) : (a.f === fam(list) ? -1 : 1))).slice(0, 5);
 
   const html = head({ title: list.title, desc: list.desc, url, jsonld }) + navWith(list.ct) + `
@@ -230,12 +231,12 @@ const hub = head({ title: 'English Vocabulary Word Lists for Exams and Work', de
 
     <h2>Exam vocabulary</h2>
     <ul class="hub-list">
-${hubItems('exam').map((i) => `      <li><a href="/${i.slug}">${esc(i.name)}</a><p>${esc(i.blurb)}</p></li>`).join('\n')}
+${hubItems('exam').map((i) => `      <li><a href="/${i.slug}">${esc(i.name)}</a><p>${esc(i.blurb).replace(/(\w)-(\w)/g, '$1\u2011$2')}</p></li>`).join('\n')}
     </ul>
 
     <h2>Vocabulary for your field</h2>
     <ul class="hub-list">
-${hubItems('topic').map((i) => `      <li><a href="/${i.slug}">${esc(i.name)}</a><p>${esc(i.blurb)}</p></li>`).join('\n')}
+${hubItems('topic').map((i) => `      <li><a href="/${i.slug}">${esc(i.name)}</a><p>${esc(i.blurb).replace(/(\w)-(\w)/g, '$1\u2011$2')}</p></li>`).join('\n')}
     </ul>
 
     <p class="hub-foot">Looking for one word? Browse the <a href="/words">Lexfall dictionary</a>.</p>

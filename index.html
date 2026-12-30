@@ -105,10 +105,11 @@
 
   <section class="tryone" id="try" aria-labelledby="try-q">
     <div class="wrap">
-      <div class="try-head"><p class="try-k" id="tryK">Three checks, like the ones in every lesson · 1 of 3</p><div class="try-bar" aria-hidden="true"><i class="on"></i><i></i><i></i></div></div>
+      <div class="try-head"><p class="try-k">Three checks, like the ones in every lesson</p><div class="try-bar" aria-hidden="true"><i class="on"></i><i></i><i></i></div><span class="try-n" id="tryK">1 of 3</span></div>
       <h2 class="try-q" id="try-q">Which word means to make something bad less severe?</h2>
       <div class="try-opts" id="tryOpts" role="group" aria-label="Answers"></div>
       <div class="try-fb" id="tryFb" aria-live="polite"></div>
+      <aside class="try-word" id="tryWord" hidden></aside>
     </div>
   </section>
   <!-- HOW IT WORKS: the App Store "Editorial scenes" set, one magazine panel per screen, lessons first -->
@@ -188,7 +189,7 @@
             <p>Or pick New Words for the language still being coined. Lessons and reviews work the same way. Pick a photo of your own and Lexfall suggests a rare word to put on it, ready to share.</p>
                         <a class="chip-more inl" href="/words">Browse the dictionary</a>
           </div>
-          <div class="pn-art"><figure class="specimen" id="specimen" aria-live="polite"><p class="sp-word" id="spWord">petrichor</p><p class="sp-meta"><span class="sp-ipa" id="spIpa">/ˈpɛtrɪkɔː/</span> <span class="sp-pos" id="spPos">noun</span></p><p class="sp-def" id="spDef">The earthy scent of rain on dry ground.</p><p class="sp-ex" id="spEx">“After the storm, petrichor rose from the warm pavement.”</p><button type="button" class="sp-next" id="spNext" hidden>Another rare word</button></figure></div>
+          <div class="pn-art"><figure class="specimen" id="specimen" aria-live="polite"><p class="sp-word" id="spWord">petrichor</p><p class="sp-meta"><span class="sp-ipa" id="spIpa">/ˈpɛtrɪkɔːr/</span> <span class="sp-pos" id="spPos">noun</span></p><p class="sp-def" id="spDef">The earthy scent of rain on dry ground.</p><p class="sp-ex" id="spEx">“After the storm, petrichor rose from the warm pavement.”</p><button type="button" class="sp-next" id="spNext" hidden>Another rare word</button></figure></div>
         </article>
         <article class="panel p-ink trio-panel rise" id="between" aria-labelledby="between-h">
           <div class="pn-copy">
@@ -388,22 +389,22 @@ document.querySelectorAll('.goal-chip[data-goal]').forEach(a=>a.addEventListener
   const Q=[{"q": "Which word means to make something bad less severe?", "o": ["exacerbate", "mitigate", "obfuscate"], "a": 1, "w": "Mitigate", "d": "to make something bad less severe", "x": "The insurance was designed to mitigate the financial risk of a bad harvest."}, {"q": "Which word means lasting for a very short time?", "o": ["ephemeral", "ubiquitous", "tenacious"], "a": 0, "w": "Ephemeral", "d": "lasting for a very short time", "x": "Fame can be ephemeral, gone by the next news cycle."}, {"q": "Which word means composure and assurance under pressure?", "o": ["ennui", "hubris", "aplomb"], "a": 2, "w": "Aplomb", "d": "composure and assurance under pressure", "x": "She fielded the hostile questions with aplomb."}], K=document.getElementById('tryK'), qEl=document.getElementById('try-q'), box=document.getElementById('tryOpts'), fb=document.getElementById('tryFb'), bars=[...document.querySelectorAll('.try-bar i')];
   if(!box) return; let i=0, right=0;
   const esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-  function show(){ const it=Q[i]; K.textContent='Three checks, like the ones in every lesson · '+(i+1)+' of 3'; qEl.textContent=it.q; fb.innerHTML='';
+  function show(){ const it=Q[i]; const tw=document.getElementById('tryWord'); if(tw){tw.hidden=true;tw.innerHTML='';} K.textContent=(i+1)+' of 3'; qEl.textContent=it.q; fb.innerHTML='';
     bars.forEach((b,k)=>b.classList.toggle('on',k<=i));
     box.innerHTML=it.o.map((o,k)=>'<button type="button" class="try-opt" data-k="'+k+'">'+esc(o)+'</button>').join(''); }
   box.addEventListener('click',e=>{ const b=e.target.closest('.try-opt'); if(!b||b.disabled) return; const it=Q[i], ok=+b.dataset.k===it.a; if(ok) right++;
     box.querySelectorAll('.try-opt').forEach(o=>{o.disabled=true; if(+o.dataset.k===it.a) o.classList.add('is-right');}); if(!ok) b.classList.add('is-wrong');
-    fb.innerHTML='<p>'+(ok?'Right. ':'Not quite. ')+'<b>'+it.w+'</b>: '+it.d+'. <i>“'+esc(it.x)+'”</i></p><button type="button" class="try-next">'+(i<2?'Next question':'See your result')+'</button>';
+    fb.innerHTML='<p class="try-verdict">'+(ok?'Right.':'Not quite.')+'</p><button type="button" class="try-next">'+(i<2?'Next question':'See your result')+'</button>'; const tw=document.getElementById('tryWord'); tw.hidden=false; tw.innerHTML='<p class="tw-w">'+it.w.toLowerCase()+'</p><p class="tw-d">'+it.d.charAt(0).toUpperCase()+it.d.slice(1)+'.</p><p class="tw-x">“'+esc(it.x)+'”</p>';
     try{ if(window.lxTrack) window.lxTrack('try_answer',{q:i+1,correct:ok}); }catch(_){} });
   fb.addEventListener('click',e=>{ if(!e.target.closest('.try-next')) return; i++;
     if(i<3){ show(); box.querySelector('.try-opt').focus(); return; }
-    K.textContent='Three checks, like the ones in every lesson · done'; qEl.textContent=right+' of 3 right.'; qEl.tabIndex=-1; box.innerHTML='';
+    K.textContent='Done'; const twd=document.getElementById('tryWord'); if(twd){twd.hidden=true;twd.innerHTML='';} qEl.textContent=right+' of 3 right.'; qEl.tabIndex=-1; box.innerHTML='';
     const badges=document.querySelector('.hero .badges'); fb.innerHTML='<p>Those were three checks like the ones in every lesson. Your first real lesson picks words at your level, then brings them back over the following days.</p><ul class="try-words">'+Q.map(q=>'<li><b>'+q.w.toLowerCase()+'</b> '+q.d+'</li>').join('')+'</ul>'+(badges?badges.outerHTML.replace(/ct=web_home/g,'ct=web_try_words'):''); qEl.focus(); });
   show();
 })();
 /* the rare-word specimen: one entry at a time */
 (function(){
-  const S=[["petrichor", "ˈpɛtrɪkɔː", "noun", "The earthy scent of rain on dry ground.", "After the storm, petrichor rose from the warm pavement."], ["apricity", "əˈprɪsɪti", "noun", "The warmth of the sun in winter.", "She turned her face to the apricity of the January afternoon."], ["susurrus", "sʊˈsʌrəs", "noun", "A soft whispering or rustling sound.", "The susurrus of wind through the pines lulled them to sleep."], ["crepuscular", "krɪˈpʌskjʊlə", "adjective", "Relating to or resembling twilight.", "In the crepuscular hush, the hills turned violet."], ["mellifluous", "mɛˈlɪflʊəs", "adjective", "Pleasingly smooth and musical to hear.", "The narrator's mellifluous voice made the audiobook impossible to pause."], ["halcyon", "ˈhælsiən", "adjective", "Idyllically calm, peaceful and happy.", "He spoke of the halcyon days of early summer."]], b=document.getElementById('spNext'); if(!b) return; let k=0; b.hidden=false;
+  const S=[["petrichor", "ˈpɛtrɪkɔːr", "noun", "The earthy scent of rain on dry ground.", "After the storm, petrichor rose from the warm pavement."], ["apricity", "əˈprɪsɪti", "noun", "The warmth of the sun in winter.", "She turned her face to the apricity of the January afternoon."], ["susurrus", "sʊˈsʌrəs", "noun", "A soft whispering or rustling sound.", "The susurrus of wind through the pines lulled them to sleep."], ["crepuscular", "krɪˈpʌskjʊlə", "adjective", "Relating to or resembling twilight.", "In the crepuscular hush, the hills turned violet."], ["mellifluous", "mɛˈlɪflʊəs", "adjective", "Pleasingly smooth and musical to hear.", "The narrator's mellifluous voice made the audiobook impossible to pause."], ["halcyon", "ˈhælsiən", "adjective", "Idyllically calm, peaceful and happy.", "He spoke of the halcyon days of early summer."]], b=document.getElementById('spNext'); if(!b) return; let k=0; b.hidden=false;
   const set=(id,t)=>{document.getElementById(id).textContent=t;};
   b.addEventListener('click',()=>{ k=(k+1)%S.length; const e=S[k]; set('spWord',e[0]); set('spIpa','/'+e[1]+'/'); set('spPos',e[2]); set('spDef',e[3]); set('spEx','“'+e[4]+'”'); });
 })();
