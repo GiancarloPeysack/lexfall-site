@@ -57,7 +57,6 @@
         <a href="/partners">Partners</a>
         <a href="/blog">Blog</a>
         <a href="/support">Support</a>
-        <a href="https://play.google.com/store/apps/details?id=com.gpeysack.lexfall">Android</a>
       </nav>
     </details>
     <a href="https://apps.apple.com/app/id6786614029?pt=128225052&ct=web_lists" class="btn btn-primary nav-cta">Download</a>
@@ -76,13 +75,13 @@
     <ul class="hub-list">
       <li><a href="/cambridge-c1-advanced-vocabulary">C1 Advanced (CAE) Vocabulary List with Examples</a><p>A Cambridge C1 Advanced (CAE) vocabulary list: the adjectives, verbs and nouns that Reading and Use of English and Writing reward.</p></li>
       <li><a href="/cambridge-c2-proficiency-vocabulary">C2 Proficiency (CPE) Vocabulary</a><p>A Cambridge C2 Proficiency (CPE) vocabulary list of advanced, nuanced words and idiomatic phrases.</p></li>
-      <li><a href="/duolingo-english-test-vocabulary">Duolingo English Test Vocabulary</a><p>Vocabulary for the Duolingo English Test: advanced words for the read-and-select, writing and speaking tasks.</p></li>
+      <li><a href="/duolingo-english-test-vocabulary">Duolingo English Test Vocabulary</a><p>Vocabulary for the Duolingo English Test: advanced words for the read‑and‑select, writing and speaking tasks.</p></li>
       <li><a href="/gre-vocabulary-words">GRE Vocabulary Words</a><p>High-value GRE vocabulary for Text Completion and Sentence Equivalence, grouped by meaning.</p></li>
       <li><a href="/ielts-academic-vocabulary">IELTS Academic Vocabulary</a><p>Academic vocabulary for IELTS Writing Task 2 and Speaking: hedging, argument verbs and the words that lift a band score.</p></li>
       <li><a href="/linguaskill-business-vocabulary">Linguaskill Business Vocabulary List</a><p>Business English vocabulary for Linguaskill Business: management, finance, HR and operations words.</p></li>
       <li><a href="/medical-english-vocabulary-oet">Medical English for the OET</a><p>Clinical English for the OET: history-taking, examination, handover and patient-facing words.</p></li>
-      <li><a href="/michigan-ecpe-vocabulary">Michigan ECPE Vocabulary</a><p>A Michigan ECPE vocabulary list of C2-level words for the GVR section, writing and speaking.</p></li>
-      <li><a href="/plab-vocabulary">PLAB Vocabulary</a><p>Clinical vocabulary for PLAB 1 and PLAB 2: the conditions, signs, procedures and patient-facing phrases of UK medical practice.</p></li>
+      <li><a href="/michigan-ecpe-vocabulary">Michigan ECPE Vocabulary</a><p>A Michigan ECPE vocabulary list of C2‑level words for the GVR section, writing and speaking.</p></li>
+      <li><a href="/plab-vocabulary">PLAB Vocabulary</a><p>Clinical vocabulary for PLAB 1 and PLAB 2: the conditions, signs, procedures and patient‑facing phrases of UK medical practice.</p></li>
       <li><a href="/pte-academic-vocabulary">PTE Academic Vocabulary List with Examples</a><p>A PTE Academic vocabulary list of academic words for reading, writing and speaking tasks.</p></li>
       <li><a href="/toefl-vocabulary-list">TOEFL Vocabulary List</a><p>A TOEFL iBT vocabulary list of academic words from lectures and reading passages.</p></li>
       <li><a href="/toeic-vocabulary-list">TOEIC Vocabulary List</a><p>A TOEIC vocabulary list of the workplace words that appear in Listening and Reading: offices, contracts, travel, purchasing and meetings.</p></li>
@@ -96,12 +95,12 @@
       <li><a href="/business-english-vocabulary">Business English Vocabulary</a><p>Finance, negotiation, leadership and meeting-room English for non-native professionals.</p></li>
       <li><a href="/contract-law-vocabulary">Contract Law Vocabulary</a><p>Contract law vocabulary in English: formation, terms, breach and remedies, plus the formal drafting phrases of commercial agreements.</p></li>
       <li><a href="/criminal-law-vocabulary">Criminal Law Vocabulary</a><p>Criminal law vocabulary in English: offences, defences, procedure and sentencing terms.</p></li>
-      <li><a href="/dental-english-vocabulary">Dental English Vocabulary for Dentists</a><p>English vocabulary for dentists and dental nurses: procedures, conditions and patient-facing phrases.</p></li>
+      <li><a href="/dental-english-vocabulary">Dental English Vocabulary for Dentists</a><p>English vocabulary for dentists and dental nurses: procedures, conditions and patient‑facing phrases.</p></li>
       <li><a href="/finance-vocabulary">Finance Vocabulary</a><p>Finance vocabulary for professionals: markets, capital, valuation and risk terms used in finance roles.</p></li>
       <li><a href="/legal-english-for-lawyers">Legal English for Lawyers</a><p>Contract, client and negotiation English for lawyers who work in a second language: the phrases to practice and the vocabulary underneath them.</p></li>
       <li><a href="/negotiation-vocabulary">Negotiation Vocabulary</a><p>Negotiation vocabulary in English: the words for positions, concessions, leverage and agreement.</p></li>
       <li><a href="/nursing-english-vocabulary">Nursing English Vocabulary</a><p>English vocabulary for nurses: nursing care, handover and SBAR, and mental health nursing terms.</p></li>
-      <li><a href="/oet-letter-writing-vocabulary">OET Letter Writing Vocabulary</a><p>Vocabulary for the OET Writing sub-test: the formal phrases of referral, discharge and transfer letters.</p></li>
+      <li><a href="/oet-letter-writing-vocabulary">OET Letter Writing Vocabulary</a><p>Vocabulary for the OET Writing sub‑test: the formal phrases of referral, discharge and transfer letters.</p></li>
       <li><a href="/pharmacology-vocabulary">Pharmacology Vocabulary</a><p>Pharmacology and pharmacy vocabulary in English: drug actions, dosing, interactions and adverse effects.</p></li>
     </ul>
 
@@ -137,6 +136,7 @@
 <script>
 (function(){
   var ua=navigator.userAgent, mobile=/Android|iPhone|iPad|iPod/i.test(ua);
+  if(/Android/i.test(ua)){var nd=document.querySelector('.nav-cta'); if(nd) nd.href='https://play.google.com/store/apps/details?id=com.gpeysack.lexfall';}
   if(matchMedia('(hover:hover) and (pointer:fine)').matches && !mobile){
     document.querySelectorAll('a[href^="https://apps.apple.com"]').forEach(function(a){a.target='_blank';a.rel='noopener';});
     var n=document.querySelector('.nav-cta'), g=document.getElementById('get')||document.getElementById('download');

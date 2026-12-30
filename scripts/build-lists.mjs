@@ -171,7 +171,7 @@ for (const list of LISTS) {
 
   const TRACK = {"toefl-vocabulary-list": "academic", "toeic-vocabulary-list": "business", "plab-vocabulary": "medical", "toles-legal-english-vocabulary": "legal", "cambridge-c1-advanced-vocabulary": "academic", "cambridge-c2-proficiency-vocabulary": "academic", "pte-academic-vocabulary": "academic", "duolingo-english-test-vocabulary": "academic", "linguaskill-business-vocabulary": "business", "michigan-ecpe-vocabulary": "academic", "nursing-english-vocabulary": "medical", "pharmacology-vocabulary": "medical", "oet-letter-writing-vocabulary": "medical", "dental-english-vocabulary": "medical", "contract-law-vocabulary": "legal", "criminal-law-vocabulary": "legal", "finance-vocabulary": "business", "accounting-vocabulary": "business", "negotiation-vocabulary": "business", "ielts-academic-vocabulary": "academic", "medical-english-vocabulary-oet": "medical", "gre-vocabulary-words": "academic", "usmle-english-for-imgs": "medical", "business-english-vocabulary": "business", "legal-english-for-lawyers": "legal"};
   const fam = (l) => TRACK[l.slug] || 'other';
-  const related = [...LISTS.filter((l) => l !== list).map((l) => ({ slug: l.slug, name: l.h1.split(':')[0], f: fam(l) })), ...EXISTING.map((e) => ({ ...e, f: 'post' }))]
+  const related = [...LISTS.filter((l) => l !== list).map((l) => ({ slug: l.slug, name: l.h1.split(':')[0].replace(/ (Vocabulary )?List with Examples$| Vocabulary( List| Words)?$/,''), f: fam(l) })), ...EXISTING.map((e) => ({ ...e, f: TRACK[e.slug] || 'post' }))]
     .sort((a, b) => ((a.f === fam(list)) === (b.f === fam(list)) ? hash(list.slug + a.slug) - hash(list.slug + b.slug) : (a.f === fam(list) ? -1 : 1))).slice(0, 5);
 
   const html = head({ title: list.title, desc: list.desc, url, jsonld }) + navWith(list.ct) + `
@@ -188,8 +188,8 @@ ${plate(...PLATES[list.pool.exams ? 'exam' : 'field'])}
 ${list.intro.map((p) => `    <p>${p}</p>`).join('\n\n')}
 
     <h2>${chosen.length} words to know</h2>
-    <div class="wl-tools"><nav class="wl-jump" aria-label="Groups">${groups(list, chosen).map(([g, ws]) => `<a href="#g-${g.toLowerCase().replace(/[^a-z0-9]+/g,'-')}">${esc(g)} <span>${ws.length}</span></a>`).join('')}</nav><button type="button" class="wl-test" aria-pressed="false" hidden>Test yourself</button></div>
     <div class="wordlist">
+      <div class="wl-tools"><nav class="wl-jump" aria-label="Groups">${groups(list, chosen).map(([g, ws]) => `<a href="#g-${g.toLowerCase().replace(/[^a-z0-9]+/g,'-')}">${esc(g)} <span>${ws.length}</span></a>`).join('')}</nav><button type="button" class="wl-test" aria-pressed="false" hidden>Test yourself</button></div>
 ${sections}
     </div>
 
@@ -199,7 +199,8 @@ ${COMPARE[list.slug] ? `    <p>Choosing an app to learn with? <a href="/${COMPAR
 ${cta(list.cta, list.ct)}
 
     <h2>Related word lists</h2>
-    <ul class="related-lists">${related.map((r) => `<li><a href="/${r.slug}">${esc(r.name)}</a></li>`).join('')}<li><a href="/word-lists">All word lists</a></li></ul>
+    <ul class="related-lists">${related.map((r) => `<li><a href="/${r.slug}">${esc(r.name)}</a></li>`).join('')}</ul>
+    <p><a href="/word-lists">All word lists</a></p>
   </article>
 </main>
 
@@ -211,7 +212,7 @@ ${cta(list.cta, list.ct)}
 
 // ---- hub ----------------------------------------------------------------------------------------
 const hubItems = (kind) => [
-  ...built.filter((l) => (l.pool.exams ? 'exam' : 'topic') === kind).map((l) => ({ slug: l.slug, name: l.h1.split(':')[0], blurb: hubBlurb(l.desc) })),
+  ...built.filter((l) => (l.pool.exams ? 'exam' : 'topic') === kind).map((l) => ({ slug: l.slug, name: l.h1.split(':')[0], blurb: hubBlurb(l.desc).replace(/(\w)-(\w)/g, '$1\u2011$2') })),
   ...EXISTING.filter((e) => e.kind === kind).map((e) => ({ slug: e.slug, name: e.name, blurb: hubBlurb(fs.readFileSync(path.join(ROOT, e.slug + '.html'), 'utf8').match(/<meta name="description" content="([^"]*)"/)[1].replace(/&amp;/g, '&')) })),
 ].sort((a, b) => a.name.localeCompare(b.name));
 const hubUrl = `${SITE}/word-lists`;

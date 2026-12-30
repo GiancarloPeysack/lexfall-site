@@ -57,7 +57,6 @@
         <a href="/partners">Partners</a>
         <a href="/blog">Blog</a>
         <a href="/support">Support</a>
-        <a href="https://play.google.com/store/apps/details?id=com.gpeysack.lexfall">Android</a>
       </nav>
     </details>
     <a href="https://apps.apple.com/app/id6786614029?pt=128225052&ct=web_lp_oet_letter" class="btn btn-primary nav-cta">Download</a>
@@ -79,8 +78,8 @@
     <p>The words and phrases below come from the OET letter-writing and referral topics in the Lexfall corpus, each with an example sentence written as it would appear in a real letter.</p>
 
     <h2>40 words to know</h2>
-    <div class="wl-tools"><nav class="wl-jump" aria-label="Groups"><a href="#g-verbs">Verbs <span>6</span></a><a href="#g-nouns">Nouns <span>11</span></a><a href="#g-adjectives">Adjectives <span>14</span></a><a href="#g-adverbs-and-connectors">Adverbs and connectors <span>8</span></a><a href="#g-phrases-and-idioms">Phrases and idioms <span>1</span></a></nav><button type="button" class="wl-test" aria-pressed="false" hidden>Test yourself</button></div>
     <div class="wordlist">
+      <div class="wl-tools"><nav class="wl-jump" aria-label="Groups"><a href="#g-verbs">Verbs <span>6</span></a><a href="#g-nouns">Nouns <span>11</span></a><a href="#g-adjectives">Adjectives <span>14</span></a><a href="#g-adverbs-and-connectors">Adverbs and connectors <span>8</span></a><a href="#g-phrases-and-idioms">Phrases and idioms <span>1</span></a></nav><button type="button" class="wl-test" aria-pressed="false" hidden>Test yourself</button></div>
       <h3 id="g-verbs">Verbs</h3>
       <div class="term">
         <p class="word-line"><a class="word" href="/words/ameliorate">ameliorate</a> <span class="pos">verb</span><span class="meta">C2</span></p>
@@ -302,7 +301,8 @@
     </div>
 
     <h2>Related word lists</h2>
-    <ul class="related-lists"><li><a href="/plab-vocabulary">PLAB Vocabulary</a></li><li><a href="/pharmacology-vocabulary">Pharmacology Vocabulary</a></li><li><a href="/nursing-english-vocabulary">Nursing English Vocabulary</a></li><li><a href="/dental-english-vocabulary">Dental English Vocabulary for Dentists</a></li><li><a href="/cambridge-c2-proficiency-vocabulary">C2 Proficiency (CPE) Vocabulary</a></li><li><a href="/word-lists">All word lists</a></li></ul>
+    <ul class="related-lists"><li><a href="/medical-english-vocabulary-oet">Medical English for the OET</a></li><li><a href="/plab-vocabulary">PLAB</a></li><li><a href="/usmle-english-for-imgs">USMLE English for IMGs</a></li><li><a href="/pharmacology-vocabulary">Pharmacology</a></li><li><a href="/nursing-english-vocabulary">Nursing English</a></li></ul>
+    <p><a href="/word-lists">All word lists</a></p>
   </article>
 </main>
 
@@ -327,6 +327,7 @@
 <script>
 (function(){
   var ua=navigator.userAgent, mobile=/Android|iPhone|iPad|iPod/i.test(ua);
+  if(/Android/i.test(ua)){var nd=document.querySelector('.nav-cta'); if(nd) nd.href='https://play.google.com/store/apps/details?id=com.gpeysack.lexfall';}
   if(matchMedia('(hover:hover) and (pointer:fine)').matches && !mobile){
     document.querySelectorAll('a[href^="https://apps.apple.com"]').forEach(function(a){a.target='_blank';a.rel='noopener';});
     var n=document.querySelector('.nav-cta'), g=document.getElementById('get')||document.getElementById('download');

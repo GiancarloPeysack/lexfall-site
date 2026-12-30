@@ -56,7 +56,6 @@ export const NAV = (ct) => `<a class="skip" href="#main">Skip to content</a>
       <summary aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary>
       <nav class="menu-panel" aria-label="Menu">
         ${LINKS.map(([h, t]) => `<a href="${h}">${t}</a>`).join('\n        ')}
-        <a href="${PLAY.live ? PLAY.url : PLAY.waitlist}">Android</a>
       </nav>
     </details>
     <a href="${STORE(ct)}" class="btn btn-primary nav-cta">Download</a>
@@ -92,6 +91,7 @@ export const FOOT = () => `<footer class="site-foot">
 <script>
 (function(){
   var ua=navigator.userAgent, mobile=/Android|iPhone|iPad|iPod/i.test(ua);
+  if(/Android/i.test(ua)){var nd=document.querySelector('.nav-cta'); if(nd) nd.href='https://play.google.com/store/apps/details?id=com.gpeysack.lexfall';}
   if(matchMedia('(hover:hover) and (pointer:fine)').matches && !mobile){
     document.querySelectorAll('a[href^="https://apps.apple.com"]').forEach(function(a){a.target='_blank';a.rel='noopener';});
     var n=document.querySelector('.nav-cta'), g=document.getElementById('get')||document.getElementById('download');

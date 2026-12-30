@@ -57,7 +57,6 @@
         <a href="/partners">Partners</a>
         <a href="/blog">Blog</a>
         <a href="/support">Support</a>
-        <a href="https://play.google.com/store/apps/details?id=com.gpeysack.lexfall">Android</a>
       </nav>
     </details>
     <a href="https://apps.apple.com/app/id6786614029?pt=128225052&ct=web_lp_nursing" class="btn btn-primary nav-cta">Download</a>
@@ -79,8 +78,8 @@
     <p>The words below come from nursing care, handover and SBAR, and mental health nursing in the Lexfall corpus. Each has an example sentence written the way it would be said or charted on a real shift.</p>
 
     <h2>40 words to know</h2>
-    <div class="wl-tools"><nav class="wl-jump" aria-label="Groups"><a href="#g-nursing-care">Nursing care <span>23</span></a><a href="#g-mental-health-nursing">Mental health nursing <span>5</span></a><a href="#g-clinical-handover">Clinical handover <span>4</span></a><a href="#g-nursing">Nursing <span>3</span></a><a href="#g-more-terms">More terms <span>5</span></a></nav><button type="button" class="wl-test" aria-pressed="false" hidden>Test yourself</button></div>
     <div class="wordlist">
+      <div class="wl-tools"><nav class="wl-jump" aria-label="Groups"><a href="#g-nursing-care">Nursing care <span>23</span></a><a href="#g-mental-health-nursing">Mental health nursing <span>5</span></a><a href="#g-clinical-handover">Clinical handover <span>4</span></a><a href="#g-nursing">Nursing <span>3</span></a><a href="#g-more-terms">More terms <span>5</span></a></nav><button type="button" class="wl-test" aria-pressed="false" hidden>Test yourself</button></div>
       <h3 id="g-nursing-care">Nursing care</h3>
       <div class="term">
         <p class="word-line"><a class="word" href="/words/aspirate">aspirate</a> <span class="pos">verb</span><span class="meta">C2</span></p>
@@ -300,7 +299,8 @@
     </div>
 
     <h2>Related word lists</h2>
-    <ul class="related-lists"><li><a href="/dental-english-vocabulary">Dental English Vocabulary for Dentists</a></li><li><a href="/oet-letter-writing-vocabulary">OET Letter Writing Vocabulary</a></li><li><a href="/pharmacology-vocabulary">Pharmacology Vocabulary</a></li><li><a href="/plab-vocabulary">PLAB Vocabulary</a></li><li><a href="/michigan-ecpe-vocabulary">Michigan ECPE Vocabulary</a></li><li><a href="/word-lists">All word lists</a></li></ul>
+    <ul class="related-lists"><li><a href="/dental-english-vocabulary">Dental English Vocabulary for Dentists</a></li><li><a href="/medical-english-vocabulary-oet">Medical English for the OET</a></li><li><a href="/usmle-english-for-imgs">USMLE English for IMGs</a></li><li><a href="/oet-letter-writing-vocabulary">OET Letter Writing</a></li><li><a href="/pharmacology-vocabulary">Pharmacology</a></li></ul>
+    <p><a href="/word-lists">All word lists</a></p>
   </article>
 </main>
 
@@ -325,6 +325,7 @@
 <script>
 (function(){
   var ua=navigator.userAgent, mobile=/Android|iPhone|iPad|iPod/i.test(ua);
+  if(/Android/i.test(ua)){var nd=document.querySelector('.nav-cta'); if(nd) nd.href='https://play.google.com/store/apps/details?id=com.gpeysack.lexfall';}
   if(matchMedia('(hover:hover) and (pointer:fine)').matches && !mobile){
     document.querySelectorAll('a[href^="https://apps.apple.com"]').forEach(function(a){a.target='_blank';a.rel='noopener';});
     var n=document.querySelector('.nav-cta'), g=document.getElementById('get')||document.getElementById('download');

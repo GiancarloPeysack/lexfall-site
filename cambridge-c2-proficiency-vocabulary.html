@@ -57,7 +57,6 @@
         <a href="/partners">Partners</a>
         <a href="/blog">Blog</a>
         <a href="/support">Support</a>
-        <a href="https://play.google.com/store/apps/details?id=com.gpeysack.lexfall">Android</a>
       </nav>
     </details>
     <a href="https://apps.apple.com/app/id6786614029?pt=128225052&ct=web_lp_cpe" class="btn btn-primary nav-cta">Download</a>
@@ -79,8 +78,8 @@
     <p>The words below are advanced vocabulary from the Lexfall corpus, the kind that appears in C2 reading and that lifts C2 writing. They are grouped by part of speech, each with an example sentence.</p>
 
     <h2>40 words to know</h2>
-    <div class="wl-tools"><nav class="wl-jump" aria-label="Groups"><a href="#g-verbs">Verbs <span>6</span></a><a href="#g-nouns">Nouns <span>16</span></a><a href="#g-adjectives">Adjectives <span>16</span></a><a href="#g-phrases-and-idioms">Phrases and idioms <span>2</span></a></nav><button type="button" class="wl-test" aria-pressed="false" hidden>Test yourself</button></div>
     <div class="wordlist">
+      <div class="wl-tools"><nav class="wl-jump" aria-label="Groups"><a href="#g-verbs">Verbs <span>6</span></a><a href="#g-nouns">Nouns <span>16</span></a><a href="#g-adjectives">Adjectives <span>16</span></a><a href="#g-phrases-and-idioms">Phrases and idioms <span>2</span></a></nav><button type="button" class="wl-test" aria-pressed="false" hidden>Test yourself</button></div>
       <h3 id="g-verbs">Verbs</h3>
       <div class="term">
         <p class="word-line"><a class="word" href="/words/falter">falter</a> <span class="pos">verb</span><span class="meta">C2</span></p>
@@ -301,7 +300,8 @@
     </div>
 
     <h2>Related word lists</h2>
-    <ul class="related-lists"><li><a href="/duolingo-english-test-vocabulary">Duolingo English Test Vocabulary</a></li><li><a href="/pte-academic-vocabulary">PTE Academic Vocabulary List with Examples</a></li><li><a href="/cambridge-c1-advanced-vocabulary">C1 Advanced (CAE) Vocabulary List with Examples</a></li><li><a href="/michigan-ecpe-vocabulary">Michigan ECPE Vocabulary</a></li><li><a href="/toefl-vocabulary-list">TOEFL Vocabulary List</a></li><li><a href="/word-lists">All word lists</a></li></ul>
+    <ul class="related-lists"><li><a href="/duolingo-english-test-vocabulary">Duolingo English Test</a></li><li><a href="/pte-academic-vocabulary">PTE Academic</a></li><li><a href="/ielts-academic-vocabulary">IELTS Academic Vocabulary</a></li><li><a href="/gre-vocabulary-words">GRE Vocabulary Words</a></li><li><a href="/cambridge-c1-advanced-vocabulary">C1 Advanced (CAE)</a></li></ul>
+    <p><a href="/word-lists">All word lists</a></p>
   </article>
 </main>
 
@@ -326,6 +326,7 @@
 <script>
 (function(){
   var ua=navigator.userAgent, mobile=/Android|iPhone|iPad|iPod/i.test(ua);
+  if(/Android/i.test(ua)){var nd=document.querySelector('.nav-cta'); if(nd) nd.href='https://play.google.com/store/apps/details?id=com.gpeysack.lexfall';}
   if(matchMedia('(hover:hover) and (pointer:fine)').matches && !mobile){
     document.querySelectorAll('a[href^="https://apps.apple.com"]').forEach(function(a){a.target='_blank';a.rel='noopener';});
     var n=document.querySelector('.nav-cta'), g=document.getElementById('get')||document.getElementById('download');

@@ -1,7 +1,18 @@
-/* word lists: hide meanings and examples, tap a word to check yourself */
-document.addEventListener('DOMContentLoaded',function(){var b=document.querySelector('.wl-test'),wl=document.querySelector('.wordlist');if(!b||!wl)return;b.hidden=false;
-b.addEventListener('click',function(){var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));b.textContent=on?'Show all meanings':'Test yourself';wl.classList.toggle('testing',on);wl.querySelectorAll('.term.open').forEach(function(t){t.classList.remove('open');});});
-wl.addEventListener('click',function(e){if(!wl.classList.contains('testing'))return;var t=e.target.closest('.term');if(!t||e.target.closest('a'))return;t.classList.toggle('open');});});
+/* word lists: group jump bar, "Test yourself" with a reveal counter (built here when a page lacks the markup) */
+document.addEventListener('DOMContentLoaded',function(){var wl=document.querySelector('.wordlist');if(!wl)return;
+var hs=[].slice.call(wl.querySelectorAll('h3'));hs.forEach(function(h){if(!h.id)h.id='g-'+h.textContent.toLowerCase().replace(/[^a-z0-9]+/g,'-');});
+var tools=wl.querySelector('.wl-tools');
+if(!tools&&hs.length){tools=document.createElement('div');tools.className='wl-tools';var nav='<nav class="wl-jump" aria-label="Groups">';
+hs.forEach(function(h){var n=0,e=h.nextElementSibling;while(e&&e.tagName!=='H3'){if(e.classList.contains('term'))n++;else n+=e.querySelectorAll?e.querySelectorAll('.term').length:0;e=e.nextElementSibling;}nav+='<a href="#'+h.id+'">'+h.textContent+' <span>'+n+'</span></a>';});
+tools.innerHTML=nav+'</nav><button type="button" class="wl-test" aria-pressed="false">Test yourself</button>';wl.insertBefore(tools,wl.firstChild);}
+if(!tools)return;var b=tools.querySelector('.wl-test');b.hidden=false;var terms=wl.querySelectorAll('.term'),total=terms.length;
+var cnt=document.createElement('span');cnt.className='wl-count';cnt.setAttribute('aria-live','polite');tools.appendChild(cnt);
+function upd(){var n=wl.querySelectorAll('.term.open').length;cnt.textContent=wl.classList.contains('testing')?n+' of '+total+' checked':'';
+var done=wl.querySelector('.wl-done');if(wl.classList.contains('testing')&&n===total&&!done){var cta=document.getElementById('get');done=document.createElement('p');done.className='wl-done';done.innerHTML='All '+total+' checked. <a href="#get">Keep these words in the app</a>.';wl.appendChild(done);}}
+b.addEventListener('click',function(){var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));b.textContent=on?'Show all meanings':'Test yourself';wl.classList.toggle('testing',on);[].forEach.call(wl.querySelectorAll('.term.open'),function(t){t.classList.remove('open');});var d=wl.querySelector('.wl-done');if(d)d.remove();upd();});
+wl.addEventListener('click',function(e){if(!wl.classList.contains('testing'))return;var t=e.target.closest('.term');if(!t||e.target.closest('a'))return;t.classList.toggle('open');upd();});
+if('IntersectionObserver' in window){var links=tools.querySelectorAll('.wl-jump a');var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){[].forEach.call(links,function(a){if(a.getAttribute('href')==='#'+en.target.id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});}});},{rootMargin:'-30% 0px -60% 0px'});hs.forEach(function(h){io.observe(h);});}
+});
 /* mark the current page in the nav (no inline script, so the CSP stays as is) */
 (function(){var dn=document.querySelector('[data-nav]'); var p=(dn&&dn.getAttribute('data-nav'))||location.pathname.replace(/\.html$/,'').replace(/\/$/,'')||'/';document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('.nav-links a,.menu-panel a').forEach(function(a){var h=(a.getAttribute('href')||'').replace(/\/$/,'');if(h&&h.charAt(0)==='/'&&h!=='/'&&(p===h||p.indexOf(h+'/')===0))a.setAttribute('aria-current','page');});});})();
 // Cookieless site analytics: page views + store-button clicks to PostHog (same project as the app).

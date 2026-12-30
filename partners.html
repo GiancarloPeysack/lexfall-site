@@ -56,7 +56,6 @@
         <a href="/partners">Partners</a>
         <a href="/blog">Blog</a>
         <a href="/support">Support</a>
-        <a href="https://play.google.com/store/apps/details?id=com.gpeysack.lexfall">Android</a>
       </nav>
     </details>
     <a href="https://apps.apple.com/app/id6786614029?pt=128225052&ct=web_other" class="btn btn-primary nav-cta">Download</a>
@@ -134,6 +133,7 @@
 <script>
 (function(){
   var ua=navigator.userAgent, mobile=/Android|iPhone|iPad|iPod/i.test(ua);
+  if(/Android/i.test(ua)){var nd=document.querySelector('.nav-cta'); if(nd) nd.href='https://play.google.com/store/apps/details?id=com.gpeysack.lexfall';}
   if(matchMedia('(hover:hover) and (pointer:fine)').matches && !mobile){
     document.querySelectorAll('a[href^="https://apps.apple.com"]').forEach(function(a){a.target='_blank';a.rel='noopener';});
     var n=document.querySelector('.nav-cta'), g=document.getElementById('get')||document.getElementById('download');
