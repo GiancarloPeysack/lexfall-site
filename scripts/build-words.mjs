@@ -156,7 +156,7 @@ function wordPage(e) {
   return head({ title, desc, url, jsonld }) + `
 <main id="main">
   <article class="wrap word-page">
-    <p class="crumbs"><a href="/words">Words</a> / <a href="/words/letter/${e.letter === '0' ? 'a' : e.letter}">${e.letter === '0' ? '#' : e.letter.toUpperCase()}</a> / <a href="/words/field/${FIELD[p.field].hub}">${esc(FIELD[p.field].short)}</a></p>
+    <p class="crumbs"><a href="/words">Dictionary</a> / <a href="/words/letter/${e.letter === '0' ? 'a' : e.letter}">${e.letter === '0' ? '#' : e.letter.toUpperCase()}</a> / <span aria-current="page">${esc(e.word)}</span></p>
     <h1>${esc(e.word)}</h1>
     <p class="headline-meta">${!multi ? `<span class="pos">${esc(posName(p.pos))}</span>` : ''}${e.ipa ? `<span class="ipa">/${esc(e.ipa)}/</span>` : ''}${e.level ? `<span class="lvl" title="CEFR level: the word's real difficulty, from A1 to C2">${e.level}</span>` : ''}</p>
     ${senses}
@@ -177,7 +177,7 @@ function letterPage(l) {
   return head({ title: `Advanced English words starting with ${l.toUpperCase()} | Lexfall`, desc: `${list.length.toLocaleString('en-US')} advanced English words starting with ${l.toUpperCase()}, each with a clear definition, a real example sentence, and its CEFR level.`, url }) + `
 <main id="main">
   <article class="wrap word-index">
-    <p class="crumbs"><a href="/words">Words</a> / ${l.toUpperCase()}</p>
+    <p class="crumbs"><a href="/words">Dictionary</a> / ${l.toUpperCase()}</p>
     <h1>Words starting with ${l.toUpperCase()}</h1>
     <p class="lede">${list.length.toLocaleString('en-US')} words from the Lexfall vocabulary, each with a definition and an example sentence.</p>
     ${letterNav(l)}
@@ -202,7 +202,7 @@ function fieldPage(f) {
   return head({ title: `${F.name} vocabulary list: ${list.length.toLocaleString('en-US')} words | Lexfall`, desc: `${list.length.toLocaleString('en-US')} ${F.name.toLowerCase()} words grouped by topic, each with a clear definition, a real example sentence, and its CEFR level.`, url }) + `
 <main id="main">
   <article class="wrap word-index">
-    <p class="crumbs"><a href="/words">Words</a> / ${esc(F.short)}</p>
+    <p class="crumbs"><a href="/words">Dictionary</a> / ${esc(F.short)}</p>
     <h1>${esc(F.name)} vocabulary</h1>
     <p class="lede">${list.length.toLocaleString('en-US')} words grouped into ${tlist.length} topics. Tap any word for its definition, an example sentence, its level and how rare it is.</p>
     <nav class="topics" aria-label="Topics">${tlist.map(([t, l]) => `<a href="#${slugify(t)}">${esc(t)} <span>${l.length}</span></a>`).join('')}</nav>

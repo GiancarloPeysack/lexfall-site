@@ -169,8 +169,9 @@ for (const list of LISTS) {
       </div>`;
   }).join('\n')).join('\n');
 
-  const related = [...LISTS.filter((l) => l !== list).map((l) => ({ slug: l.slug, name: l.h1.split(':')[0] })), ...EXISTING]
-    .sort((a, b) => hash(list.slug + a.slug) - hash(list.slug + b.slug)).slice(0, 5);
+  const fam = (l) => (l.pool ? (l.pool.exams ? 'exam' : 'topic') : 'post');
+  const related = [...LISTS.filter((l) => l !== list).map((l) => ({ slug: l.slug, name: l.h1.split(':')[0], f: fam(l) })), ...EXISTING.map((e) => ({ ...e, f: 'post' }))]
+    .sort((a, b) => ((a.f === fam(list)) === (b.f === fam(list)) ? hash(list.slug + a.slug) - hash(list.slug + b.slug) : (a.f === fam(list) ? -1 : 1))).slice(0, 5);
 
   const html = head({ title: list.title, desc: list.desc, url, jsonld }) + navWith(list.ct) + `
 
@@ -191,12 +192,12 @@ ${sections}
     </div>
 
     <h2>Learning the list, not just reading it</h2>
-    <p>Reading a list once does not make the words yours. Lexfall is a daily lesson path for advanced English: short lessons teach words like these, then smart reviews bring each one back just before you would forget it. This page shows ${chosen.length} of the ${poolSize.toLocaleString('en-US')} words on this list in the app.</p>
-    <p>It does not coach the exam or mark your work. It builds the vocabulary those things draw on.</p>
+    <p>Lexfall is a daily lesson path for advanced English: short lessons teach words like these, then reviews bring each one back just before you would forget it. This page shows ${chosen.length} of the ${poolSize.toLocaleString('en-US')} words on this list in the app.</p>
 ${COMPARE[list.slug] ? `    <p>Choosing an app to learn with? <a href="/${COMPARE[list.slug][0]}">${COMPARE[list.slug][1]}</a> sets the options side by side, with their limits and ours.</p>\n` : ''}${list.owner ? `\n    <p class="disclaimer">This article is about vocabulary, not exam coaching. ${list.owner} Lexfall is not affiliated with or endorsed by it.</p>\n` : ''}
 ${cta(list.cta, list.ct)}
 
-    <p class="more">More: ${related.map((r) => `<a href="/${r.slug}">${esc(r.name)}</a>`).join(' · ')} · <a href="/word-lists">All word lists</a></p>
+    <h2>Related word lists</h2>
+    <ul class="related-lists">${related.map((r) => `<li><a href="/${r.slug}">${esc(r.name)}</a></li>`).join('')}<li><a href="/word-lists">All word lists</a></li></ul>
   </article>
 </main>
 
