@@ -1187,3 +1187,16 @@ p,li{line-height:1.55}
 .wordlist.testing .term{cursor:pointer}
 .wordlist.testing .term:not(.open) .wdef,.wordlist.testing .term:not(.open) .wex{visibility:hidden;height:0;margin:0!important;overflow:hidden}
 .wordlist.testing .term:not(.open) .word-line::after{content:"Tap to see the meaning";display:block;font-size:13px;color:var(--muted);margin-top:4px;font-family:var(--sans)}
+/* round 5 */
+.try-fb{min-height:0}
+@media(min-width:900px){.tryone .wrap{max-width:860px;margin-left:auto;margin-right:auto}}
+.tryone .wrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:40px 48px}
+@media(max-width:899px){.tryone .wrap{padding:28px 20px;margin-left:16px;margin-right:16px;width:auto}}
+.try-words{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:6px}
+.try-words li{color:var(--muted);font-size:15px}.try-words b{font-family:var(--serif);font-weight:500;font-size:19px;color:var(--text);margin-right:6px}
+@media(max-width:899px){.widget-tile{width:100%!important;border-radius:22px}.widget-stage{width:min(300px,86%)!important}}
+@media(prefers-color-scheme:dark){.site-foot .ridge img{filter:none}.phone img{filter:brightness(.88)}}
+.specimen{min-height:340px;display:flex;flex-direction:column;justify-content:center}
+.sp-def{text-wrap:balance;max-width:34ch}
+#lessons .pn-phone.phone{box-shadow:0 30px 60px -24px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.14)}
+.sp-ipa{font-family:var(--sans)}
