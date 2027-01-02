@@ -294,4 +294,7 @@ export const COMPARE = {
   'cambridge-c2-proficiency-vocabulary': ['best-advanced-english-vocabulary-apps', 'Our comparison of apps for advanced English vocabulary'],
   'linguaskill-business-vocabulary': ['best-business-english-vocabulary-apps', 'Our comparison of business English vocabulary apps for professionals'],
   'negotiation-vocabulary': ['best-business-english-vocabulary-apps', 'Our comparison of business English vocabulary apps for professionals'],
+  'toefl-vocabulary-list': ['best-toefl-vocabulary-apps', 'Our comparison of TOEFL vocabulary and practice apps'],
+  'pte-academic-vocabulary': ['best-pte-vocabulary-apps', 'Our comparison of PTE Academic vocabulary and practice apps'],
+  'duolingo-english-test-vocabulary': ['best-duolingo-english-test-vocabulary-apps', 'Our comparison of Duolingo English Test apps'],
 };
